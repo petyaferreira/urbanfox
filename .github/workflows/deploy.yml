@@ -30,8 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     env:
-      THEME_NAME: panbase-theme
-      PLUGIN_NAME: panbase-core
+      THEME_NAME: urbanfox-theme
+      PLUGIN_NAME: urbanfox-core
 
     steps:
       - name: Check deploy secrets are set

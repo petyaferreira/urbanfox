@@ -23,7 +23,7 @@ The staging deploy waits for the Validate job (`needs: validate`), so a commit t
 - `--delete` works inside each folder, so removed files disappear, but other themes and plugins on the server are not touched. **A plugin removed from `composer.json` therefore stays on the server** until someone deletes it there.
 - The database and `uploads` are never touched.
 - Source files are left out: `blocks/`, `resources/`, `node_modules`, package files.
-- Rewrite rules need no manual flush: `panbase_maybe_flush_rewrite_rules()` flushes them once when a post type or taxonomy slug changes.
+- Rewrite rules need no manual flush: `urbanfox_maybe_flush_rewrite_rules()` flushes them once when a post type or taxonomy slug changes.
 
 ## Secrets
 
@@ -50,7 +50,7 @@ Commit `composer.json` and `composer.lock`. Activate the plugin on staging and p
 
 Locally, Mailpit catches every `wp_mail()`. It is wired in PHP (`sendmail_path` in the `Dockerfile`), so there is no plugin to activate and nothing a database import can overwrite.
 
-On a server, FluentSMTP sends the email (installed by Composer, configured in wp-admin there). The `wp_mail_from` filter in `panbase-core.php` only changes the From address when WordPress's default one is invalid, as on `localhost`.
+On a server, FluentSMTP sends the email (installed by Composer, configured in wp-admin there). The `wp_mail_from` filter in `urbanfox-core.php` only changes the From address when WordPress's default one is invalid, as on `localhost`.
 
 ## PHP and Node versions
 

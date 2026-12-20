@@ -17,8 +17,8 @@
 
 set -euo pipefail
 
-THEME_DIR=wp-content/themes/panbase-theme
-PLUGIN_DIR=wp-content/plugins/panbase-core
+THEME_DIR=wp-content/themes/urbanfox-theme
+PLUGIN_DIR=wp-content/plugins/urbanfox-core
 
 GREEN='\033[0;32m'
 YELLOW='\033[0;33m'

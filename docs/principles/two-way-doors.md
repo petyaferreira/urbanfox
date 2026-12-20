@@ -4,7 +4,7 @@ A two-way door is cheap to reverse: ship it and change it if it is wrong. A one-
 
 ## Example
 
-Renaming the project is a two-way door on a fresh copy of the template and a one-way door on a live site. Block names such as `panbase/slider` are stored inside post content, post types in `wp_posts`, option keys in `wp_options`. Renaming them in code without migrating the database breaks all three, which is why `rename-project.sh` is only for new projects.
+Renaming the project is a two-way door on a fresh copy of the template and a one-way door on a live site. Block names such as `urbanfox/slider` are stored inside post content, post types in `wp_posts`, option keys in `wp_options`. Renaming them in code without migrating the database breaks all three, which is why the template's rename script is only for new projects.
 
 ## Which door is it
 

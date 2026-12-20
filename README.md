@@ -1,4 +1,4 @@
-# PanBase
+# Urbanfox
 
 A WordPress starter: custom block theme, custom plugin with three reusable
 blocks, Docker local dev with Mailpit, WordPress coding standards with a
@@ -14,14 +14,10 @@ version for AI agents.
 
 ## Running it locally
 
-These commands run the template under its own name, which is what you want when
-testing it. For a real project, rename first and use the commands under
-**Starting a new project** instead, which are the same steps with your slug.
+From the repo root:
 
 ```bash
-cd wp-template
-
-cp .env.example .env      # rename-project.sh writes this for you on a real project
+cp .env.example .env      # only the first time: this overwrites an existing .env
 nvm use                   # Node version from .nvmrc, the same one CI and deploy use
 composer install          # WordPress plugins, PHPCS, and the git hooks
 npm install               # prettier (the pre-commit hook needs it) and the site test
@@ -32,18 +28,19 @@ npm install               # prettier (the pre-commit hook needs it) and the site
 Then in a **second terminal**, build both bundles:
 
 ```bash
-cd wp-template/wp-content/themes/panbase-theme
+cd wp-content/themes/urbanfox-theme
 npm install && npm run build
 
-cd ../../plugins/panbase-core
+cd ../../plugins/urbanfox-core
 npm install && npm run build
 ```
 
-Then open `http://localhost:8080`, run the WordPress installer, and activate
-**PanBase** and **PanBase Core** in wp-admin.
+Then open `http://localhost:8200`, run the WordPress installer, and activate
+**Urbanfox** and **Urbanfox Core** in wp-admin.
 
-Default ports from `.env.example`: WordPress 8080, MySQL 8081, phpMyAdmin 8082,
-Mailpit 8083. A renamed project uses whatever `--ports` you gave it.
+Ports from `.env.example`: WordPress 8200, MySQL 8201, phpMyAdmin 8202, Mailpit
+8203. Each project on your machine needs its own block, or two projects cannot
+run at the same time.
 
 phpMyAdmin takes either `root` or the `WORDPRESS_DB_USER` from `.env`, both with
 `WORDPRESS_DB_PASSWORD`. That password is local Docker only and lives in a
@@ -95,39 +92,9 @@ database tables on the first admin page load.
 
 ## Starting a new project
 
-Create a repo from this template on GitHub, clone it, then:
-
-```bash
-./rename-project.sh tryllejan --ports 8100          # dry run, shows every change
-./rename-project.sh tryllejan --ports 8100 --apply
-```
-
-The name is lowercase letters and digits only. No hyphens: it becomes part of PHP
-function names, so `foo-bar` is refused and `foobar` works.
-
-Everything derives from one root string in three forms, and the script replaces
-all three:
-
-| Form | Used for | Becomes |
-|---|---|---|
-| `panbase` | folders, text domains, block namespace, function and hook prefixes, option keys, package names | `tryllejan` |
-| `PANBASE` | PHP constants | `TRYLLEJAN` |
-| `PanBase` | class prefixes, `@package` tags, display names | `Tryllejan` |
-
-The script refuses to run on a dirty git tree, because `git diff` is how you
-review what it did. It writes `.env` with your port block, and deletes itself
-when finished.
-
-**Ports.** Each project needs its own block or two projects cannot run at the
-same time. `--ports 8100` gives WordPress 8100, MySQL 8101, phpMyAdmin 8102,
-Mailpit 8103.
-
-**Never run it on a live site.** Block names are stored inside post content,
-post types in `wp_posts`, option keys in `wp_options`. Renaming the code
-without migrating the database breaks all three. On a fresh template there is
-no database, so there is nothing to break.
-
-Then, in order:
+This repo was created from a template and has been renamed to Urbanfox. **Do not
+rename it again once the site has content**
+([why](docs/principles/two-way-doors.md)). The remaining setup steps, in order:
 
 1. **Replace `theme.json`.** It ships with the template's own palette,
    typography and spacing. It is a working starting point, not this project's
@@ -143,33 +110,7 @@ Then, in order:
 3. **Fill in the deploy values in `.env`.** They come from your host's control
    panel. `DEPLOY_DEST_PATH` is the absolute path to `wp-content` on the
    server. On Nordicway these are under the webhotel's SSH section.
-4. **Run it locally.** `.env` already exists, the rename script wrote it with
-   your port block.
-
-   ```bash
-   nvm use                   # Node version from .nvmrc
-   composer install          # WordPress plugins, PHPCS, and the git hooks
-   npm install               # prettier (the pre-commit hook needs it) and the site test
-
-   ./start.sh                # occupies this terminal, leave it running
-   ```
-
-   Then in a **second terminal**, build both bundles:
-
-   ```bash
-   cd wp-content/themes/tryllejan-theme
-   npm install && npm run build
-
-   cd ../../plugins/tryllejan-core
-   npm install && npm run build
-   ```
-
-   Then open `http://localhost:8100`, the first port of your `--ports` block,
-   run the WordPress installer, and activate **Tryllejan** and **Tryllejan
-   Core** in wp-admin.
-
-   If something looks wrong, check **Things that look like bugs but are not**
-   above.
+4. **Run it locally**, see [Running it locally](#running-it-locally).
 
 5. **Deploy setup**, see below.
 
@@ -243,8 +184,8 @@ server yet, and a deploy job that fails on every push until you get round to
 setting it up trains you to ignore red builds. Set the variable last, once the
 server exists and the five secrets are in place.
 
-The `panbase` template repo itself must never set it. The template has no site
-and deploys nowhere.
+The template repo itself must never set it. The template has no site and deploys
+nowhere.
 
 With the variable set, push to `main` and the staging deploy runs. Production is
 manual: Actions → Deploy to server → Run workflow → production.
@@ -303,7 +244,7 @@ instead (it starts with `sk-ant-`) and change the input in both workflow files:
 +          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
-**A secret is not inherited from a template.** Creating a repo from `panbase`
+**A secret is not inherited from a template.** Creating a repo from the template
 copies the workflow files and nothing else, so every new project needs its own
 token set. The same applies to the `DEPLOY_*` secrets above.
 
@@ -334,8 +275,8 @@ Merge that PR first. Every PR after it, as long as it leaves
 | Ecosystem | Directory | Covers |
 |---|---|---|
 | npm | `/` | Prettier (pre-commit hook), Playwright (site test) |
-| npm | `/wp-content/plugins/panbase-core` | plugin build (`@wordpress/scripts`) |
-| npm | `/wp-content/themes/panbase-theme` | theme build (`@wordpress/scripts`) |
+| npm | `/wp-content/plugins/urbanfox-core` | plugin build (`@wordpress/scripts`) |
+| npm | `/wp-content/themes/urbanfox-theme` | theme build (`@wordpress/scripts`) |
 | Composer | `/` | the WordPress plugins from wpackagist, PHPCS, PHPUnit, WP-CLI's translation commands |
 
 Dependabot opens one PR per outdated dependency, and one straight away when a
@@ -463,7 +404,7 @@ After importing a production database, search and replace the live domain or
 WordPress will redirect you to it:
 
 ```bash
-./wp.sh search-replace 'https://example.com' 'http://localhost:8080' --all-tables --precise
+./wp.sh search-replace 'https://example.com' 'http://localhost:8200' --all-tables --precise
 ```
 
 **Email.** Every `wp_mail()` call is caught by Mailpit instead of being
@@ -485,8 +426,8 @@ composer run phpcs     # PHPCS only
 composer run phpcbf    # auto-fix
 ```
 
-WordPress-Extra ruleset. Text domains: `panbase-theme` in the theme,
-`panbase-core` in the plugin. `./validate.sh` runs PHPCS with every other check,
+WordPress-Extra ruleset. Text domains: `urbanfox-theme` in the theme,
+`urbanfox-core` in the plugin. `./validate.sh` runs PHPCS with every other check,
 and CI runs the same script. `setup-hooks.sh` installs a pre-commit hook that
 blocks violations on staged PHP files, and `composer install` runs it for you.
 
@@ -512,9 +453,9 @@ as pickable options, so unused ones are clutter the client has to ignore.
 after the project, so it is separated from core's blocks and patterns in the
 inserter.
 
-Blocks: the category is registered in `PanBase_Blocks::register_category()` via
+Blocks: the category is registered in `Urbanfox_Blocks::register_category()` via
 the `block_categories_all` filter, and every `block.json` sets
-`"category": "panbase"`. It is prepended, so it sits above Text, Media and
+`"category": "urbanfox"`. It is prepended, so it sits above Text, Media and
 Design in the inserter.
 
 Patterns: the category is registered in the theme's `functions.php` on `init`
@@ -523,8 +464,7 @@ priority matters. WordPress registers theme patterns on `init` at the default
 priority, and a pattern naming a category that does not exist yet is dropped
 from the inserter's category list.
 
-Both use the slug `panbase` and the label `PanBase`, so the rename script
-handles them like everything else. Add `featured` alongside `panbase` in a
+Both use the slug `urbanfox` and the label `Urbanfox`. Add `featured` alongside `urbanfox` in a
 pattern header if you also want it in the inserter's Featured tab.
 
 **Translatable strings.** Every text a user sees goes through a translation

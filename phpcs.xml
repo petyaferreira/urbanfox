@@ -1,12 +1,12 @@
 <?xml version="1.0"?>
-<ruleset name="PanBase Coding Standards">
+<ruleset name="Urbanfox Coding Standards">
     <rule ref="WordPress-Extra" />
 
     <rule ref="WordPress.WP.I18n">
         <properties>
             <property name="text_domain" type="array">
-                <element value="panbase-theme"/>
-                <element value="panbase-core"/>
+                <element value="urbanfox-theme"/>
+                <element value="urbanfox-core"/>
             </property>
         </properties>
     </rule>
@@ -39,8 +39,8 @@
 
     <arg name="extensions" value="php"/>
 
-    <file>wp-content/themes/panbase-theme</file>
-    <file>wp-content/plugins/panbase-core</file>
+    <file>wp-content/themes/urbanfox-theme</file>
+    <file>wp-content/plugins/urbanfox-core</file>
     <file>tests</file>
     <file>preview</file>
 

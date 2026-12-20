@@ -9,7 +9,7 @@
  * cache is read, and back before it is saved, so the main site never gets the
  * preview's address.
  *
- * @package PanBase
+ * @package Urbanfox
  */
 
 /**
@@ -20,7 +20,7 @@
  * @param string $to    Address to put in its place, without trailing slash.
  * @return mixed The value with every $from replaced.
  */
-function panbase_preview_swap_url( $value, string $from, string $to ) {
+function urbanfox_preview_swap_url( $value, string $from, string $to ) {
 	if ( '' === $from || $from === $to ) {
 		return $value;
 	}
@@ -29,7 +29,7 @@ function panbase_preview_swap_url( $value, string $from, string $to ) {
 	}
 	if ( is_array( $value ) ) {
 		foreach ( $value as $key => $item ) {
-			$value[ $key ] = panbase_preview_swap_url( $item, $from, $to );
+			$value[ $key ] = urbanfox_preview_swap_url( $item, $from, $to );
 		}
 	}
 	return $value;
@@ -41,7 +41,7 @@ function panbase_preview_swap_url( $value, string $from, string $to ) {
  *
  * @return string Address without trailing slash, or '' when it cannot be read.
  */
-function panbase_preview_main_url(): string {
+function urbanfox_preview_main_url(): string {
 	global $wpdb;
 	static $url = null;
 	if ( null === $url ) {
@@ -55,13 +55,13 @@ if ( function_exists( 'add_filter' ) && defined( 'WP_HOME' ) ) {
 	add_filter(
 		'transient_pll_languages_list',
 		static function ( $value ) {
-			return panbase_preview_swap_url( $value, panbase_preview_main_url(), untrailingslashit( WP_HOME ) );
+			return urbanfox_preview_swap_url( $value, urbanfox_preview_main_url(), untrailingslashit( WP_HOME ) );
 		}
 	);
 	add_filter(
 		'pre_set_transient_pll_languages_list',
 		static function ( $value ) {
-			return panbase_preview_swap_url( $value, untrailingslashit( WP_HOME ), panbase_preview_main_url() );
+			return urbanfox_preview_swap_url( $value, untrailingslashit( WP_HOME ), urbanfox_preview_main_url() );
 		}
 	);
 }

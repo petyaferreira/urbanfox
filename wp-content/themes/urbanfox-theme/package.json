@@ -1,0 +1,14 @@
+{
+    "name": "urbanfox-theme",
+    "version": "1.0.0",
+    "description": "Urbanfox FSE block theme",
+    "author": "Petya Ferreira",
+    "license": "ISC",
+    "scripts": {
+        "start": "wp-scripts start",
+        "build": "wp-scripts build"
+    },
+    "devDependencies": {
+        "@wordpress/scripts": "^37.3.0"
+    }
+}

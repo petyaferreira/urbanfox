@@ -4,7 +4,7 @@ Decided 19 September 2026.
 
 ## Decision
 
-The logo mark is `assets/img/site-mark.svg` in the theme. The `site-brand` and `site-brand-footer` patterns print it inline through `panbase_inline_svg()`.
+The logo mark is `assets/img/site-mark.svg` in the theme. The `site-brand` and `site-brand-footer` patterns print it inline through `urbanfox_inline_svg()`.
 
 ## Why
 

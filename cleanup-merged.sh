@@ -1,6 +1,6 @@
 #!/bin/bash
 # Removes what agents leave behind on this machine once their work is merged:
-# worktrees and their local branches, and panbase-preview-* containers. The first
+# worktrees and their local branches, and urbanfox-preview-* containers. The first
 # Claude Code session of the day runs it from a SessionStart hook
 # (docs/contributing/local-dev.md → Daily cleanup), or run it by hand.
 #
@@ -17,7 +17,7 @@
 # The main checkout, detached and locked worktrees are always kept, and so is
 # $KEEP_WORKTREE (the hook sets it to the worktree the new session works in).
 #
-# A panbase-preview-* container is removed when a folder it mounts is gone, i.e. the
+# A urbanfox-preview-* container is removed when a folder it mounts is gone, i.e. the
 # worktree it served was removed (by this script or by hand).
 #
 # One line per worktree and container. Exits 1 if anything could not be checked
@@ -28,7 +28,7 @@ set -uo pipefail
 
 DRY_RUN=0
 ERRORS=0
-LOG=${CLEANUP_LOG:-$HOME/Library/Logs/panbase-cleanup.log}
+LOG=${CLEANUP_LOG:-$HOME/Library/Logs/urbanfox-cleanup.log}
 
 log() {
     echo "$(date '+%Y-%m-%d %H:%M') $*"
@@ -159,7 +159,7 @@ check_previews() {
         return
     fi
 
-    for name in $(docker ps -a --filter 'name=^panbase-preview-' --format '{{.Names}}'); do
+    for name in $(docker ps -a --filter 'name=^urbanfox-preview-' --format '{{.Names}}'); do
         if ! sources=$(docker inspect --format '{{range .Mounts}}{{if eq .Type "bind"}}{{println .Source}}{{end}}{{end}}' "$name"); then
             error "could not inspect $name"
             continue
@@ -325,9 +325,9 @@ EOF
     wt fix/10-session wt-session
     pr fix/10-session 10 closed '"2026-01-01"' "$(g rev-parse fix/10-session)"
 
-    printf 'panbase-preview-1\npanbase-preview-4\n' >"$fake/containers"
-    printf '%s\n' "$tmp/wt-clean/wp-content/plugins" >"$fake/mounts/panbase-preview-1"
-    printf '%s\n' "$tmp/wt-open/wp-content" >"$fake/mounts/panbase-preview-4"
+    printf 'urbanfox-preview-1\nurbanfox-preview-4\n' >"$fake/containers"
+    printf '%s\n' "$tmp/wt-clean/wp-content/plugins" >"$fake/mounts/urbanfox-preview-1"
+    printf '%s\n' "$tmp/wt-open/wp-content" >"$fake/mounts/urbanfox-preview-4"
     mkdir -p "$tmp/wt-clean/wp-content/plugins" "$tmp/wt-open/wp-content"
 
     out=$(cd "$repo" && FAKE=$fake KEEP_WORKTREE=$tmp/wt-session PATH="$fake/bin:$PATH" "$script" 2>&1)
@@ -354,12 +354,12 @@ EOF
     check "the worktree of the session that started the run should stay" '[ -d "$tmp/wt-session" ]'
     check "main checkout should stay" '[ -d "$repo/.git" ] && g rev-parse -q --verify main >/dev/null'
     check "preview of a removed worktree should be removed, the other kept" \
-        '[ "$(cat "$fake/docker-rm.log" 2>/dev/null)" = panbase-preview-1 ]'
+        '[ "$(cat "$fake/docker-rm.log" 2>/dev/null)" = urbanfox-preview-1 ]'
     check "the log should say why the dirty worktree stayed" 'grep -q "kept wt-dirty (PR #3 merged, but it has changes" <<<"$out"'
 
     # Second run: nothing left to remove, and the dry run changes nothing.
     rm -f "$fake/docker-rm.log"
-    echo panbase-preview-4 >"$fake/containers"
+    echo urbanfox-preview-4 >"$fake/containers"
     out=$(cd "$repo" && FAKE=$fake KEEP_WORKTREE=$tmp/wt-session PATH="$fake/bin:$PATH" "$script" --dry-run 2>&1)
     check "dry run should remove nothing" '! grep -q "would remove" <<<"$out" && [ ! -f "$fake/docker-rm.log" ]'
 

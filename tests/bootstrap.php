@@ -8,14 +8,14 @@
  * stand-ins do not cover fails with "Call to undefined function", which is the
  * signal to add one (or to test that code another way).
  *
- * @package PanBase
+ * @package Urbanfox
  */
 
 require __DIR__ . '/../vendor/autoload.php';
 
 define( 'ABSPATH', __DIR__ . '/' );
-define( 'PANBASE_CORE_DIR', __DIR__ . '/../wp-content/plugins/panbase-core/' );
+define( 'URBANFOX_CORE_DIR', __DIR__ . '/../wp-content/plugins/urbanfox-core/' );
 
 require __DIR__ . '/wp-stubs.php';
 
-require PANBASE_CORE_DIR . 'includes/class-blocks.php';
+require URBANFOX_CORE_DIR . 'includes/class-blocks.php';

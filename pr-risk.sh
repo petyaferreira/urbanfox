@@ -21,7 +21,7 @@ classify() {
         docs/plans/*) echo medium ;;
         # Docs that describe the product.
         README.md | docs/*) echo low ;;
-        wp-content/themes/panbase-theme/* | wp-content/plugins/panbase-core/*) echo medium ;;
+        wp-content/themes/urbanfox-theme/* | wp-content/plugins/urbanfox-core/*) echo medium ;;
         # Everything else, including the guardrails: validate.sh, composer.*,
         # package*.json, .github/, .githooks/, .claude/, phpcs.xml, tests/.
         *) echo high ;;
@@ -64,8 +64,8 @@ low docs/business/pitch.md
 low docs/history/old-plan.md
 low docs/design/mockup.png
 medium docs/plans/new-feature-plan.md
-medium wp-content/plugins/panbase-core/includes/class-blocks.php
-medium wp-content/themes/panbase-theme/theme.json
+medium wp-content/plugins/urbanfox-core/includes/class-blocks.php
+medium wp-content/themes/urbanfox-theme/theme.json
 high CLAUDE.md
 high docs/contributing/pull-requests.md
 high docs/principles/cleanup.md
@@ -87,7 +87,7 @@ high wp-content/plugins/other-plugin/plugin.php
 high something-new.sh
 RULES
     # Highest category wins.
-    actual=$(printf 'docs/index.md\nwp-content/themes/panbase-theme/theme.json\n' | category_of_files 2>/dev/null)
+    actual=$(printf 'docs/index.md\nwp-content/themes/urbanfox-theme/theme.json\n' | category_of_files 2>/dev/null)
     [ "$actual" = medium ] || { echo "pr-risk: docs + theme should be medium, got $actual"; failed=1; }
     actual=$(printf 'docs/index.md\nvalidate.sh\n' | category_of_files 2>/dev/null)
     [ "$actual" = high ] || { echo "pr-risk: docs + validate.sh should be high, got $actual"; failed=1; }

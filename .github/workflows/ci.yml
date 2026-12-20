@@ -21,8 +21,8 @@ jobs:
     name: Validate
     runs-on: ubuntu-latest
     env:
-      THEME_NAME: panbase-theme
-      PLUGIN_NAME: panbase-core
+      THEME_NAME: urbanfox-theme
+      PLUGIN_NAME: urbanfox-core
 
     steps:
       - name: Checkout code
@@ -65,7 +65,7 @@ jobs:
   # Variables). Until then this job is skipped and the Validate job above is what
   # the green tick means.
   #
-  # The panbase template itself never sets it. The template has no server and
+  # The template repo itself never sets it. The template has no server and
   # must never deploy anywhere.
   #
   # Guarded on the event too, so a pull request never deploys. Written as "not a

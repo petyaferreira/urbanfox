@@ -4,7 +4,7 @@ Decided 7 September 2026, in the first version of the template.
 
 ## Decision
 
-The project name exists in three forms and nothing else: `panbase` (folders, text domains, block namespace, function and hook prefixes, option keys, package names), `PANBASE` (PHP constants) and `PanBase` (class prefixes, `@package`, display names). No abbreviation anywhere: not in a function prefix, a CSS class, an option key or a shortcode. The name has no hyphen, because it is part of PHP function names; `rename-project.sh` refuses one ([#78](https://github.com/petyaferreira/panbase/issues/78)).
+The project name exists in three forms and nothing else: `urbanfox` (folders, text domains, block namespace, function and hook prefixes, option keys, package names), `URBANFOX` (PHP constants) and `Urbanfox` (class prefixes, `@package`, display names). No abbreviation anywhere: not in a function prefix, a CSS class, an option key or a shortcode. The name has no hyphen, because it is part of PHP function names; the template's rename script refuses one ([#78](https://github.com/petyaferreira/panbase/issues/78)).
 
 ## Why
 

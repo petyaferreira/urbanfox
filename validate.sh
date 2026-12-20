@@ -17,8 +17,8 @@ NC='\033[0m'
 PROJECT_ROOT="$(git rev-parse --show-toplevel)"
 cd "$PROJECT_ROOT"
 
-THEME_DIR=wp-content/themes/panbase-theme
-PLUGIN_DIR=wp-content/plugins/panbase-core
+THEME_DIR=wp-content/themes/urbanfox-theme
+PLUGIN_DIR=wp-content/plugins/urbanfox-core
 
 FAILED=()
 

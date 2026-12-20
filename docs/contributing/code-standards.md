@@ -10,7 +10,7 @@ composer run phpcbf   # auto-fix PHP
 
 WordPress-Extra ruleset (`phpcs.xml`), Prettier for JS, SCSS, CSS and JSON.
 
-**PHP classes:** one class per file, `includes/class-<slug>.php`, required and instantiated in `panbase-core.php`. Example: `includes/class-blocks.php`.
+**PHP classes:** one class per file, `includes/class-<slug>.php`, required and instantiated in `urbanfox-core.php`. Example: `includes/class-blocks.php`.
 
 ## Site test
 
@@ -26,11 +26,11 @@ When it fixes a file it stages the **whole** file, including changes you had lef
 
 ## Names
 
-Everything derives from one root string in three forms: `panbase` (folders, functions, hooks, options, block names, text domains), `PANBASE` (constants), `PanBase` (classes, display names). Never an abbreviation ([decision 0001](../decisions/0001-one-root-name.md)).
+Everything derives from one root string in three forms: `urbanfox` (folders, functions, hooks, options, block names, text domains), `URBANFOX` (constants), `Urbanfox` (classes, display names). Never an abbreviation ([decision 0001](../decisions/0001-one-root-name.md)).
 
 ## Translatable strings
 
-No hardcoded user-facing text, in PHP or JS. Text domain: `panbase-core` in the plugin, `panbase-theme` in the theme.
+No hardcoded user-facing text, in PHP or JS. Text domain: `urbanfox-core` in the plugin, `urbanfox-theme` in the theme.
 
 - **PHP:** `__()`, `esc_html__()`, `esc_attr_e()` and friends. Add a `/* translators: */` comment above any string with a placeholder.
 - **JS:** `import { __ } from '@wordpress/i18n'`, in `edit.js` and in a block's `viewScript`. `block.json` declares the text domain, and WordPress loads the translations.

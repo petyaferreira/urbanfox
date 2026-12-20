@@ -1,9 +1,9 @@
 node_modules/
 vendor/
-wp-content/themes/panbase-theme/public/
-wp-content/themes/panbase-theme/node_modules/
-wp-content/plugins/panbase-core/build/
-wp-content/plugins/panbase-core/node_modules/
+wp-content/themes/urbanfox-theme/public/
+wp-content/themes/urbanfox-theme/node_modules/
+wp-content/plugins/urbanfox-core/build/
+wp-content/plugins/urbanfox-core/node_modules/
 wp-content/uploads/
 *.sql
 *.lock
