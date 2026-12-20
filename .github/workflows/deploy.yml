@@ -1,0 +1,207 @@
+name: Deploy to server
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
+      ref:
+        required: false
+        type: string
+        default: ''
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy to'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - staging
+          - production
+      ref:
+        description: 'Branch, tag, or SHA to deploy (empty = default branch)'
+        required: false
+        type: string
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    env:
+      THEME_NAME: panbase-theme
+      PLUGIN_NAME: panbase-core
+
+    steps:
+      - name: Check deploy secrets are set
+        env:
+          DEPLOY_SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          DEPLOY_SSH_PORT: ${{ secrets.DEPLOY_SSH_PORT }}
+          DEPLOY_SSH_USERNAME: ${{ secrets.DEPLOY_SSH_USERNAME }}
+          DEPLOY_DEST_PATH: ${{ secrets.DEPLOY_DEST_PATH }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          missing=""
+          for name in DEPLOY_SSH_HOST DEPLOY_SSH_PORT DEPLOY_SSH_USERNAME \
+                      DEPLOY_DEST_PATH DEPLOY_SSH_KEY; do
+            if [ -z "${!name}" ]; then
+              missing="$missing $name"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing secret(s) in the '${{ inputs.environment }}' environment:$missing"
+            echo "Add them under Settings -> Environments -> ${{ inputs.environment }} -> Environment secrets."
+            echo "See the Deploying section of README.md."
+            exit 1
+          fi
+          echo "All five DEPLOY_* secrets are present."
+
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref != '' && inputs.ref || github.ref }}
+          fetch-depth: 0
+
+      # The same PHP as local Docker and the host (docs/decisions/0011-php-84-everywhere.md).
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
+
+      - name: Install Composer packages
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+          cache-dependency-path: |
+            wp-content/themes/${{ env.THEME_NAME }}/package-lock.json
+            wp-content/plugins/${{ env.PLUGIN_NAME }}/package-lock.json
+
+      - name: Install and Build Theme
+        working-directory: wp-content/themes/${{ env.THEME_NAME }}
+        run: |
+          rm -rf public
+          npm ci || npm install
+          npm run build
+
+      - name: Install and Build Plugin
+        working-directory: wp-content/plugins/${{ env.PLUGIN_NAME }}
+        run: |
+          rm -rf build
+          npm ci || npm install
+          npm run build
+
+      - name: Prepare the deploy payload
+        run: |
+          mkdir -p deploy-staging/wp-content/themes/$THEME_NAME
+          mkdir -p deploy-staging/wp-content/plugins/$PLUGIN_NAME
+
+          rsync -av "wp-content/themes/$THEME_NAME/" "deploy-staging/wp-content/themes/$THEME_NAME" \
+            --exclude=node_modules \
+            --exclude=.git \
+            --exclude=.github \
+            --exclude=.gitignore \
+            --exclude=.prettierrc \
+            --exclude=package.json \
+            --exclude=package-lock.json \
+            --exclude=webpack.config.js \
+            --exclude=phpcs.xml \
+            --exclude=composer.json \
+            --exclude=composer.lock \
+            --exclude=/resources
+
+          rsync -av "wp-content/plugins/$PLUGIN_NAME/" "deploy-staging/wp-content/plugins/$PLUGIN_NAME" \
+            --exclude=node_modules \
+            --exclude=.git \
+            --exclude=.github \
+            --exclude=.gitignore \
+            --exclude=package.json \
+            --exclude=package-lock.json \
+            --exclude=webpack.config.js \
+            --exclude=phpcs.xml \
+            --exclude=composer.json \
+            --exclude=composer.lock \
+            --exclude=README.md \
+            --exclude=/blocks \
+            --exclude=/resources
+
+          # Composer-managed themes and plugins
+          for dir in wp-content/themes/*/; do
+            name=$(basename "$dir")
+            if [ "$name" != "$THEME_NAME" ]; then
+              mkdir -p "deploy-staging/wp-content/themes/$name"
+              rsync -av "$dir" "deploy-staging/wp-content/themes/$name" --exclude=.git
+            fi
+          done
+
+          for dir in wp-content/plugins/*/; do
+            name=$(basename "$dir")
+            if [ "$name" != "$PLUGIN_NAME" ]; then
+              mkdir -p "deploy-staging/wp-content/plugins/$name"
+              rsync -av "$dir" "deploy-staging/wp-content/plugins/$name" --exclude=.git
+            fi
+          done
+
+      - name: Write SSH key and add host
+        env:
+          HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          PORT: ${{ secrets.DEPLOY_SSH_PORT }}
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Create remote wp-content subfolders
+        env:
+          HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          USER: ${{ secrets.DEPLOY_SSH_USERNAME }}
+          PORT: ${{ secrets.DEPLOY_SSH_PORT }}
+          DEST: ${{ secrets.DEPLOY_DEST_PATH }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$PORT" \
+            -o StrictHostKeyChecking=yes \
+            "$USER@$HOST" "mkdir -p '$DEST/themes' '$DEST/plugins'"
+
+      - name: Deploy to server
+        env:
+          HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          USER: ${{ secrets.DEPLOY_SSH_USERNAME }}
+          PORT: ${{ secrets.DEPLOY_SSH_PORT }}
+          DEST: ${{ secrets.DEPLOY_DEST_PATH }}
+        run: |
+          echo "Deploying to $USER@$HOST:$DEST (${{ inputs.environment }})"
+
+          RSH="ssh -i ~/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=yes"
+
+          # Mirror each theme/plugin into its own remote dir with --delete so
+          # stale files are removed. --delete is scoped per-subdir, so other
+          # themes/plugins on the server are never touched.
+          for dir in deploy-staging/wp-content/themes/*/; do
+            name=$(basename "$dir")
+            rsync -az --delete -e "$RSH" "$dir" "$USER@$HOST:$DEST/themes/$name/"
+          done
+
+          for dir in deploy-staging/wp-content/plugins/*/; do
+            name=$(basename "$dir")
+            rsync -az --delete -e "$RSH" "$dir" "$USER@$HOST:$DEST/plugins/$name/"
+          done
+
+          echo "✅ Deployment complete → ${{ inputs.environment }}"
+
+      - name: Post-deploy sanity check
+        env:
+          HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          USER: ${{ secrets.DEPLOY_SSH_USERNAME }}
+          PORT: ${{ secrets.DEPLOY_SSH_PORT }}
+          DEST: ${{ secrets.DEPLOY_DEST_PATH }}
+        run: |
+          ssh -T -i ~/.ssh/deploy_key -p "$PORT" -o StrictHostKeyChecking=yes "$USER@$HOST" \
+            "set -e; echo '--- Themes ---'; ls -lah '$DEST/themes'; echo '--- Plugins ---'; ls -lah '$DEST/plugins'"

@@ -1,0 +1,14 @@
+{
+    "name": "panbase",
+    "version": "1.0.0",
+    "description": "PanBase WordPress starter",
+    "author": "Petya Ferreira",
+    "license": "ISC",
+    "scripts": {
+        "test": "./site-test.sh"
+    },
+    "devDependencies": {
+        "@playwright/test": "1.66.0",
+        "prettier": "^3.10.2"
+    }
+}

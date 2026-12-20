@@ -1,0 +1,18 @@
+{
+    "name": "panbase-core",
+    "version": "1.0.0",
+    "description": "Site specific blocks",
+    "author": "Petya Ferreira",
+    "license": "ISC",
+    "scripts": {
+        "build": "rm -rf build/blocks && wp-scripts build --source-path=blocks --output-path=build/blocks --experimental-modules",
+        "start": "rm -rf build/blocks && wp-scripts start --source-path=blocks --output-path=build/blocks --experimental-modules"
+    },
+    "devDependencies": {
+        "@wordpress/icons": "^21.1.0",
+        "@wordpress/scripts": "^37.3.0"
+    },
+    "dependencies": {
+        "swiper": "14.5.0"
+    }
+}

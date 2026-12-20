@@ -1,0 +1,16 @@
+{
+    "version": 3,
+    "title": "Circle badge",
+    "slug": "circle-badge",
+    "blockTypes": ["core/group"],
+    "styles": {
+        "border": {
+            "radius": "50%"
+        },
+        "typography": {
+            "fontWeight": "600",
+            "lineHeight": "1"
+        },
+        "css": "width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center; & p { margin: 0; }"
+    }
+}

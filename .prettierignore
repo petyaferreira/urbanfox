@@ -1,0 +1,11 @@
+node_modules/
+vendor/
+wp-content/themes/panbase-theme/public/
+wp-content/themes/panbase-theme/node_modules/
+wp-content/plugins/panbase-core/build/
+wp-content/plugins/panbase-core/node_modules/
+wp-content/uploads/
+*.sql
+*.lock
+composer.lock
+package-lock.json

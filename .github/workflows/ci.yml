@@ -1,0 +1,87 @@
+name: CI and CD (Staging)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # Runs on every push and every pull request, whether or not this project has
+  # hosting yet. It needs no secrets and deploys nowhere: it runs ./validate.sh,
+  # the same command used locally (PHPCS, unit tests, Prettier, the PR risk rules
+  # and both builds), so a change that is green locally is green here. Without it a repo
+  # with no server produces green one-second runs that check nothing, which
+  # teaches you to ignore CI just as effectively as a job that always fails.
+  #
+  # The job is called Validate on purpose: merge-low-risk.sh looks for a check
+  # with that name (docs/decisions/0008-agents-merge-low-risk-prs.md).
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    env:
+      THEME_NAME: panbase-theme
+      PLUGIN_NAME: panbase-core
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
+
+      # With dev packages: PHPCS and PHPUnit are two.
+      - name: Install Composer packages
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            wp-content/themes/${{ env.THEME_NAME }}/package-lock.json
+            wp-content/plugins/${{ env.PLUGIN_NAME }}/package-lock.json
+
+      # Installs only. validate.sh does not install, so it never changes the
+      # dependencies it checks.
+      - name: Install npm packages
+        run: |
+          npm ci
+          (cd wp-content/themes/${{ env.THEME_NAME }} && (npm ci || npm install))
+          (cd wp-content/plugins/${{ env.PLUGIN_NAME }} && (npm ci || npm install))
+
+      - name: Validate
+        run: ./validate.sh
+
+  # Deploying is opt in. A repo only deploys once its server exists and the
+  # DEPLOY_* secrets are set, at which point you add a repository variable
+  # DEPLOY_ENABLED = true (Settings -> Secrets and variables -> Actions ->
+  # Variables). Until then this job is skipped and the Validate job above is what
+  # the green tick means.
+  #
+  # The panbase template itself never sets it. The template has no server and
+  # must never deploy anywhere.
+  #
+  # Guarded on the event too, so a pull request never deploys. Written as "not a
+  # pull request" rather than "is a push" so that workflow_dispatch keeps
+  # working: manually redeploying staging on demand is the reason that trigger
+  # is in the on: block, and == 'push' would have made a manual run validate and
+  # then silently do nothing.
+  #
+  # needs: validate. Nothing reaches staging unless ./validate.sh passed for
+  # that commit. main has no branch protection (docs/decisions/0007), so this
+  # is the check that protects staging: a red Validate skips the deploy.
+  setup-build-deploy-staging:
+    needs: validate
+    if: github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: staging
+      ref: ${{ github.ref_name }}
+    secrets: inherit

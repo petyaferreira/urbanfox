@@ -1,0 +1,74 @@
+{
+    "name": "petya/panbase",
+    "description": "PanBase starter: block theme, core plugin, Docker dev, SSH deploy",
+    "authors": [
+        {
+            "name": "Petya Ferreira"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://wpackagist.org"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/djuric/responsive-block-controls"
+        }
+    ],
+    "config": {
+        "platform": {
+            "php": "8.4.1"
+        },
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "composer/installers": true
+        }
+    },
+    "scripts": {
+        "phpcs": "./vendor/bin/phpcs",
+        "phpcbf": "./vendor/bin/phpcbf",
+        "format": "./node_modules/.bin/prettier --write",
+        "setup-hooks": "bash setup-hooks.sh",
+        "remove-default-themes": "rm -rf wp-content/themes/twentytwentyfour wp-content/themes/twentytwentythree",
+        "post-install-cmd": [
+            "@setup-hooks",
+            "@remove-default-themes"
+        ],
+        "post-update-cmd": [
+            "@setup-hooks",
+            "@remove-default-themes"
+        ],
+        "test": "./vendor/bin/phpunit"
+    },
+    "require": {
+        "php": ">=8.4",
+        "composer/installers": "^2.3",
+        "wpackagist-theme/twentytwentyfive": "^1.0",
+        "wpackagist-plugin/safe-svg": "^2.4",
+        "djuric/responsive-block-controls": "^1.2",
+        "wpackagist-plugin/seo-by-rank-math": "^1.0",
+        "wpackagist-plugin/fluentform": "^7.0",
+        "wpackagist-plugin/icon-block": "^2.0",
+        "wpackagist-plugin/fluent-smtp": "^2.2",
+        "wpackagist-plugin/webp-converter-for-media": "^6.6",
+        "wpackagist-plugin/polylang": "^3.8"
+    },
+    "require-dev": {
+        "wp-coding-standards/wpcs": "^3.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "squizlabs/php_codesniffer": "^3.11",
+        "phpunit/phpunit": "^13.4",
+        "wp-cli/i18n-command": "^3.1"
+    },
+    "extra": {
+        "installer-paths": {
+            "wp-content/plugins/{$name}/": [
+                "type:wordpress-plugin"
+            ],
+            "wp-content/themes/{$name}/": [
+                "type:wordpress-theme"
+            ]
+        }
+    }
+}

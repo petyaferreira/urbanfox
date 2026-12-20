@@ -1,0 +1,23 @@
+# One entry per committed package.json and composer.json. A dependency nobody
+# watches stays on the version it was added with, and its security fixes go
+# unnoticed. Composer covers the WordPress plugins installed from
+# composer.json (wpackagist) as well as the dev tools.
+# Add an entry here whenever a new package.json or composer.json is committed.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /wp-content/plugins/panbase-core
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /wp-content/themes/panbase-theme
+    schedule:
+      interval: weekly
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly

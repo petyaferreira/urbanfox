@@ -1,0 +1,48 @@
+# Environment
+.env
+
+# Dependencies
+/vendor/
+node_modules/
+
+# WP content — whitelist only our theme and plugin
+/wp-content/*
+!/wp-content/themes/
+!/wp-content/plugins/
+/wp-content/themes/*
+!/wp-content/themes/panbase-theme/
+!/wp-content/themes/panbase-theme/**
+/wp-content/plugins/*
+!/wp-content/plugins/panbase-core/
+!/wp-content/plugins/panbase-core/**
+
+# Built assets and dependencies (must come after whitelist negations)
+/wp-content/themes/panbase-theme/public/
+/wp-content/themes/panbase-theme/node_modules/
+/wp-content/plugins/panbase-core/build/
+/wp-content/plugins/panbase-core/node_modules/
+
+# PHPUnit cache
+/.phpunit.cache/
+
+# macOS
+.DS_Store
+
+# Word temporary lock files
+~$*
+
+# SQL dumps
+*.sql
+
+# IDE
+.vscode/settings.json
+
+# WP plugin test sandbox (disposable, not part of the project)
+wp-sandbox/
+
+# Output of ./site-test.sh
+/test-results/
+/playwright-report/
+
+# Per-machine Claude Code permissions
+/.claude/settings.local.json
