@@ -2996,16 +2996,16 @@
         },
         {
             "name": "wp-cli/i18n-command",
-            "version": "v3.1.0",
+            "version": "v3.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-cli/i18n-command.git",
-                "reference": "3ec0f7ba6939953b4a2cbde248aa05a5f6d4ba2d"
+                "reference": "ad49736f508a7a8aeb6c4540d037af0b0f904d03"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-cli/i18n-command/zipball/3ec0f7ba6939953b4a2cbde248aa05a5f6d4ba2d",
-                "reference": "3ec0f7ba6939953b4a2cbde248aa05a5f6d4ba2d",
+                "url": "https://api.github.com/repos/wp-cli/i18n-command/zipball/ad49736f508a7a8aeb6c4540d037af0b0f904d03",
+                "reference": "ad49736f508a7a8aeb6c4540d037af0b0f904d03",
                 "shasum": ""
             },
             "require": {
@@ -3061,9 +3061,9 @@
             "homepage": "https://github.com/wp-cli/i18n-command",
             "support": {
                 "issues": "https://github.com/wp-cli/i18n-command/issues",
-                "source": "https://github.com/wp-cli/i18n-command/tree/v3.1.0"
+                "source": "https://github.com/wp-cli/i18n-command/tree/v3.1.1"
             },
-            "time": "2026-11-26T14:40:46+00:00"
+            "time": "2026-12-16T12:08:31+00:00"
         },
         {
             "name": "wp-cli/mustangostang-spyc",
@@ -3118,16 +3118,16 @@
         },
         {
             "name": "wp-cli/php-cli-tools",
-            "version": "v0.13.3",
+            "version": "v0.13.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-cli/php-cli-tools.git",
-                "reference": "5fb35fc827168f88bc328cbb103ef0a9c7e9e277"
+                "reference": "813ab79522b5def68999e9feb8f42bf7b0e2f218"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-cli/php-cli-tools/zipball/5fb35fc827168f88bc328cbb103ef0a9c7e9e277",
-                "reference": "5fb35fc827168f88bc328cbb103ef0a9c7e9e277",
+                "url": "https://api.github.com/repos/wp-cli/php-cli-tools/zipball/813ab79522b5def68999e9feb8f42bf7b0e2f218",
+                "reference": "813ab79522b5def68999e9feb8f42bf7b0e2f218",
                 "shasum": ""
             },
             "require": {
@@ -3174,9 +3174,9 @@
             ],
             "support": {
                 "issues": "https://github.com/wp-cli/php-cli-tools/issues",
-                "source": "https://github.com/wp-cli/php-cli-tools/tree/v0.13.3"
+                "source": "https://github.com/wp-cli/php-cli-tools/tree/v0.13.4"
             },
-            "time": "2026-11-23T15:44:53+00:00"
+            "time": "2026-12-14T17:13:52+00:00"
         },
         {
             "name": "wp-cli/wp-cli",
