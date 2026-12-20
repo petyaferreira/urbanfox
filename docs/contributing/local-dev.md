@@ -46,7 +46,7 @@ Stop any `npm run start` watcher first: `npm ci` replaces `node_modules` under i
 After importing a production database, change the domain, or WordPress sends you to the live site:
 
 ```bash
-./wp.sh search-replace 'https://example.com' 'http://localhost:8080' --all-tables --precise
+./wp.sh search-replace 'https://example.com' 'http://localhost:8200' --all-tables --precise
 ```
 
 A production dump holds personal data. `*.sql` is gitignored; delete the file when you are done.
