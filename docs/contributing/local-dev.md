@@ -13,7 +13,7 @@ The ports are in `.env`. Each project has its own block of four, so two projects
 
 ## Building
 
-In `wp-content/themes/panbase-theme` or `wp-content/plugins/panbase-core`:
+In `wp-content/themes/urbanfox-theme` or `wp-content/plugins/urbanfox-core`:
 
 ```bash
 npm run start   # watch and rebuild on save
@@ -58,16 +58,16 @@ Whoever creates a worktree or a preview container removes it. Nobody else knows 
 **Preview containers.** The main stack serves the main checkout. To check a worktree's branch in the browser, start a second WordPress container with the script, from the main checkout (the main stack must be running):
 
 ```bash
-./preview.sh <worktree> <issue>   # starts panbase-preview-<issue> on http://localhost:9000+<issue>
+./preview.sh <worktree> <issue>   # starts urbanfox-preview-<issue> on http://localhost:9000+<issue>
 ./preview.sh --list               # every preview container, leftovers too
 ./preview.sh stop <issue>         # removes it, with its /var/www/html volume
 ```
 
 Build the theme and plugin in the worktree first: the preview serves the worktree's own files. It uses the main stack's image, its `WORDPRESS_*` settings and the **main database**, so anything it writes changes the main site too. Polylang caches the menu's home link and the language switcher's links in that database with the main site's address; the script mounts `preview/mu-plugin.php`, which swaps in the preview's address on read and the main one on save.
 
-Remove the preview as soon as the check is done. Do not write the `docker run` by hand: the daily cleanup finds previews by the `panbase-preview-` name.
+Remove the preview as soon as the check is done. Do not write the `docker run` by hand: the daily cleanup finds previews by the `urbanfox-preview-` name.
 
-**Worktrees.** Several sessions can share the main checkout and switch its branch while others work, so do PR work in a worktree (`git worktree add -b <branch> ../panbase-<issue> origin/main`), or run `git branch --show-current` before every edit and commit.
+**Worktrees.** Several sessions can share the main checkout and switch its branch while others work, so do PR work in a worktree (`git worktree add -b <branch> ../urbanfox-<issue> origin/main`), or run `git branch --show-current` before every edit and commit.
 
 When the PR is merged, remove the worktree and its local branch. Check the merge on GitHub first:
 
@@ -87,7 +87,7 @@ Do not use `git branch -d` as the check. For a pushed branch it compares with th
 The first Claude Code session of the day runs it, from the `SessionStart` hook in `.claude/settings.json`. Nothing to set up. The hook:
 
 - runs only for a new session (not on resume, `/clear` or compacting), and only once a day: the date of the last run is in `.git/cleanup-merged-last-run`, shared by all worktrees.
-- runs in the background and writes to `~/Library/Logs/panbase-cleanup.log`, so the session does not wait and nothing goes into its context.
+- runs in the background and writes to `~/Library/Logs/urbanfox-cleanup.log`, so the session does not wait and nothing goes into its context.
 - keeps the worktree the new session started in, even when its PR is merged.
 - does nothing in cloud sessions, which have no worktrees of this machine.
 

@@ -1,6 +1,6 @@
 {
-    "name": "petya/panbase",
-    "description": "PanBase starter: block theme, core plugin, Docker dev, SSH deploy",
+    "name": "petya/urbanfox",
+    "description": "Urbanfox starter: block theme, core plugin, Docker dev, SSH deploy",
     "authors": [
         {
             "name": "Petya Ferreira"

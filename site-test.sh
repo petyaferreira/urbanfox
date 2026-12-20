@@ -41,7 +41,7 @@ case "${1:-}" in
 esac
 
 for needed in vendor node_modules/@playwright \
-    wp-content/themes/panbase-theme/public wp-content/plugins/panbase-core/build; do
+    wp-content/themes/urbanfox-theme/public wp-content/plugins/urbanfox-core/build; do
     if [ ! -e "$needed" ]; then
         echo "Missing $needed. Run ./update.sh first." >&2
         exit 1
@@ -82,7 +82,7 @@ wp core install --url="$SITE_URL" --title="Site test" --admin_user="$SITE_USER" 
 wp core update
 wp core update-db
 wp rewrite structure '/%postname%/'
-wp theme activate panbase-theme
+wp theme activate urbanfox-theme
 wp plugin activate --all
 echo "WordPress $(wp core version), with:"
 # Without loading them: a plugin's welcome redirect after activation ends WP-CLI.
@@ -98,7 +98,7 @@ npx playwright test --config tests/site/playwright.config.mjs || failed=1
 # A page can look right and still log errors. Other plugins' warnings are theirs
 # to fix; a fatal error, or anything from our own code, is a failure.
 log=$(compose exec -T wordpress sh -c 'cat wp-content/debug.log 2>/dev/null || true')
-if errors=$(grep -E 'PHP (Fatal|Parse) error|panbase-(theme|core)/' <<<"$log" | sed 's/^\[[^]]*\] //' | sort | uniq -c); then
+if errors=$(grep -E 'PHP (Fatal|Parse) error|urbanfox-(theme|core)/' <<<"$log" | sed 's/^\[[^]]*\] //' | sort | uniq -c); then
     echo "✗ PHP errors in debug.log:"
     echo "$errors"
     failed=1

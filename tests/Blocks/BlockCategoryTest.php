@@ -4,24 +4,24 @@
  *
  * Copy this file's shape for new tests (docs/contributing/tests.md).
  *
- * @package PanBase
+ * @package Urbanfox
  */
 
 use PHPUnit\Framework\TestCase;
 
 /**
- * Tests PanBase_Blocks::register_category().
+ * Tests Urbanfox_Blocks::register_category().
  */
 final class BlockCategoryTest extends TestCase {
 
 	/**
-	 * The PanBase category comes before the existing ones.
+	 * The Urbanfox category comes before the existing ones.
 	 */
 	public function test_category_is_prepended(): void {
-		$blocks     = new PanBase_Blocks();
+		$blocks     = new Urbanfox_Blocks();
 		$categories = $blocks->register_category( [ [ 'slug' => 'text' ] ] );
 
-		$this->assertSame( 'panbase', $categories[0]['slug'] );
+		$this->assertSame( 'urbanfox', $categories[0]['slug'] );
 		$this->assertSame( 'text', $categories[1]['slug'] );
 	}
 
@@ -29,9 +29,9 @@ final class BlockCategoryTest extends TestCase {
 	 * The constructor registers both hooks.
 	 */
 	public function test_hooks_are_registered(): void {
-		new PanBase_Blocks();
+		new Urbanfox_Blocks();
 
-		$this->assertArrayHasKey( 'init', $GLOBALS['panbase_test_hooks'] );
-		$this->assertArrayHasKey( 'block_categories_all', $GLOBALS['panbase_test_hooks'] );
+		$this->assertArrayHasKey( 'init', $GLOBALS['urbanfox_test_hooks'] );
+		$this->assertArrayHasKey( 'block_categories_all', $GLOBALS['urbanfox_test_hooks'] );
 	}
 }

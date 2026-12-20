@@ -2,9 +2,9 @@
 # Starts, stops and lists the preview containers that show a worktree's branch in
 # the browser (docs/contributing/local-dev.md → Clean up what you start).
 #
-#   ./preview.sh <worktree> <issue>   start panbase-preview-<issue> on port 9000+<issue>
+#   ./preview.sh <worktree> <issue>   start urbanfox-preview-<issue> on port 9000+<issue>
 #   ./preview.sh stop <issue>         remove it, with its volume
-#   ./preview.sh --list               show every panbase-preview-* container (leftovers too)
+#   ./preview.sh --list               show every urbanfox-preview-* container (leftovers too)
 #   ./preview.sh --self-test          check the commands it builds, with a fake docker (run by validate.sh)
 #
 # The container is the main stack's WordPress image with the same WORDPRESS_* settings,
@@ -15,7 +15,7 @@
 
 set -uo pipefail
 
-PREFIX=panbase-preview-
+PREFIX=urbanfox-preview-
 BASE_PORT=9000
 
 die() {
@@ -41,8 +41,8 @@ start() {
     local worktree=$1 issue=$2 name port project main_id main_dir image network var envfile has_db=0
     local -a args=()
     is_issue "$issue" || die "issue must be a number, got '$issue'"
-    [ -d "$worktree/wp-content/themes/panbase-theme" ] || die "$worktree is not a worktree of this repo"
-    [ -d "$worktree/wp-content/plugins/panbase-core" ] || die "$worktree is not a worktree of this repo"
+    [ -d "$worktree/wp-content/themes/urbanfox-theme" ] || die "$worktree is not a worktree of this repo"
+    [ -d "$worktree/wp-content/plugins/urbanfox-core" ] || die "$worktree is not a worktree of this repo"
     worktree=$(cd "$worktree" && pwd -P)
     name=$PREFIX$issue
     port=$((BASE_PORT + issue))
@@ -89,12 +89,12 @@ define( 'WP_SITEURL', 'http://localhost:$port' );"
     docker run -d --name "$name" --network "$network" -p "$port:80" "${args[@]}" \
         -v "$main_dir/wp-content/themes:/var/www/html/wp-content/themes" \
         -v "$main_dir/wp-content/plugins:/var/www/html/wp-content/plugins" \
-        -v "$worktree/wp-content/themes/panbase-theme:/var/www/html/wp-content/themes/panbase-theme" \
-        -v "$worktree/wp-content/plugins/panbase-core:/var/www/html/wp-content/plugins/panbase-core" \
+        -v "$worktree/wp-content/themes/urbanfox-theme:/var/www/html/wp-content/themes/urbanfox-theme" \
+        -v "$worktree/wp-content/plugins/urbanfox-core:/var/www/html/wp-content/plugins/urbanfox-core" \
         -v "$main_dir/wp-content/uploads:/var/www/html/wp-content/uploads" \
         -v "$main_dir/wp-content/uploads-webpc:/var/www/html/wp-content/uploads-webpc" \
         -v "$main_dir/custom.ini:/usr/local/etc/php/conf.d/custom.ini" \
-        -v "$main_dir/preview/mu-plugin.php:/var/www/html/wp-content/mu-plugins/panbase-preview.php:ro" \
+        -v "$main_dir/preview/mu-plugin.php:/var/www/html/wp-content/mu-plugins/urbanfox-preview.php:ro" \
         "$image" >/dev/null || {
         # A port that is already taken leaves a created container behind.
         docker rm -f -v "$name" >/dev/null 2>&1
@@ -134,7 +134,7 @@ self_test() {
     tmp=$(mktemp -d) || return 1
     tmp=$(cd "$tmp" && pwd -P)
     trap 'rm -rf "$tmp"' RETURN
-    mkdir -p "$tmp/bin" "$tmp/main/preview" "$tmp/wt/wp-content/themes/panbase-theme" "$tmp/wt/wp-content/plugins/panbase-core"
+    mkdir -p "$tmp/bin" "$tmp/main/preview" "$tmp/wt/wp-content/themes/urbanfox-theme" "$tmp/wt/wp-content/plugins/urbanfox-core"
     echo PROJECT_NAME=demo >"$tmp/main/.env"
     touch "$tmp/main/preview/mu-plugin.php"
 
@@ -155,7 +155,7 @@ inspect)
     esac ;;
 run) [ -f "$FAKE/runfails" ] && exit 1; touch "$FAKE/running" ;;
 rm) rm -f "$FAKE/running" ;;
-ps) if [ -f "$FAKE/running" ]; then printf 'panbase-preview-7\tUp\t0.0.0.0:9007->80/tcp\n'; fi ;;
+ps) if [ -f "$FAKE/running" ]; then printf 'urbanfox-preview-7\tUp\t0.0.0.0:9007->80/tcp\n'; fi ;;
 esac
 FAKE_DOCKER
     chmod +x "$tmp/bin/docker"
@@ -171,18 +171,18 @@ FAKE_DOCKER
     out=$(cd "$tmp/main" && PATH="$tmp/bin:$PATH" "$script" "$tmp/wt" 7 2>&1)
     check "start should succeed and warn about the main database" '[[ "$out" == *"MAIN database"* && "$out" == *"localhost:9007"* ]]'
     check "start should print no shell errors" '[[ "$out" != *"unbound variable"* && "$out" != *"command not found"* ]]'
-    check "start should name the container panbase-preview-7 on port 9007" 'grep -q -- "run -d --name panbase-preview-7 --network demo_default -p 9007:80" "$tmp/calls"'
-    check "start should mount the worktree theme and plugin" 'grep -q -- "-v $tmp/wt/wp-content/themes/panbase-theme:" "$tmp/calls" && grep -q -- "-v $tmp/wt/wp-content/plugins/panbase-core:" "$tmp/calls"'
+    check "start should name the container urbanfox-preview-7 on port 9007" 'grep -q -- "run -d --name urbanfox-preview-7 --network demo_default -p 9007:80" "$tmp/calls"'
+    check "start should mount the worktree theme and plugin" 'grep -q -- "-v $tmp/wt/wp-content/themes/urbanfox-theme:" "$tmp/calls" && grep -q -- "-v $tmp/wt/wp-content/plugins/urbanfox-core:" "$tmp/calls"'
     check "start should copy WORDPRESS_* settings only, and keep CONFIG_EXTRA's second line" 'grep -q -- "-e WORDPRESS_DB_HOST=db" "$tmp/calls" && ! grep -q -- "PATH=/x" "$tmp/calls" && grep -q "^define( .B., 2 );" "$tmp/calls"'
-    check "start should mount the preview mu-plugin read-only" 'grep -q -- "-v $tmp/main/preview/mu-plugin.php:/var/www/html/wp-content/mu-plugins/panbase-preview.php:ro" "$tmp/calls"'
+    check "start should mount the preview mu-plugin read-only" 'grep -q -- "-v $tmp/main/preview/mu-plugin.php:/var/www/html/wp-content/mu-plugins/urbanfox-preview.php:ro" "$tmp/calls"'
     check "start should set WP_HOME to the preview port" 'grep -q "WP_HOME.*localhost:9007" "$tmp/calls"'
 
     out=$(cd "$tmp/main" && PATH="$tmp/bin:$PATH" "$script" "$tmp/wt" 7 2>&1)
     check "a second start of the same issue should refuse" '[[ "$out" == *"already exists"* ]]'
     out=$(PATH="$tmp/bin:$PATH" "$script" --list 2>&1)
-    check "--list should show the container" '[[ "$out" == *panbase-preview-7* ]]'
+    check "--list should show the container" '[[ "$out" == *urbanfox-preview-7* ]]'
     out=$(PATH="$tmp/bin:$PATH" "$script" stop 7 2>&1)
-    check "stop should remove the container with its volume" 'grep -q -- "rm -f -v panbase-preview-7" "$tmp/calls"'
+    check "stop should remove the container with its volume" 'grep -q -- "rm -f -v urbanfox-preview-7" "$tmp/calls"'
     out=$(PATH="$tmp/bin:$PATH" "$script" --list 2>&1)
     check "--list should show nothing after stop" '[[ "$out" == "No preview containers." ]]'
     touch "$tmp/noenv"
@@ -193,7 +193,7 @@ FAKE_DOCKER
     touch "$tmp/runfails"
     : >"$tmp/calls"
     out=$(cd "$tmp/main" && PATH="$tmp/bin:$PATH" "$script" "$tmp/wt" 9 2>&1)
-    check "a failed docker run should say so and leave no container" '[[ "$out" == *"docker run failed"* ]] && grep -q -- "rm -f -v panbase-preview-9" "$tmp/calls"'
+    check "a failed docker run should say so and leave no container" '[[ "$out" == *"docker run failed"* ]] && grep -q -- "rm -f -v urbanfox-preview-9" "$tmp/calls"'
     rm "$tmp/runfails"
     out=$(PATH="$tmp/bin:$PATH" "$script" stop abc 2>&1)
     check "a non-numeric issue should be refused" '[[ "$out" == *"must be a number"* ]]'

@@ -5,7 +5,7 @@
  * Makes one page with every block (blocks.html, passed as the first argument)
  * and one page per theme pattern, then prints them as JSON for the tests.
  *
- * @package PanBase
+ * @package Urbanfox
  */
 
 $site_test_content = [
@@ -16,7 +16,7 @@ $site_test_content = [
 ];
 
 foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $site_test_pattern ) {
-	if ( str_starts_with( $site_test_pattern['name'], 'panbase-theme/' ) ) {
+	if ( str_starts_with( $site_test_pattern['name'], 'urbanfox-theme/' ) ) {
 		$site_test_slug = 'pattern-' . basename( $site_test_pattern['name'] );
 
 		$site_test_content[ $site_test_slug ] = [

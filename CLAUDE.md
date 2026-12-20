@@ -1,6 +1,6 @@
-# PanBase
+# Urbanfox
 
-WordPress project: block theme `wp-content/themes/panbase-theme`, block plugin `wp-content/plugins/panbase-core`, local Docker stack. Started from a template: until `theme.json` holds this project's own design, do not build pages or patterns on it ([new project steps](README.md#starting-a-new-project)).
+WordPress project: block theme `wp-content/themes/urbanfox-theme`, block plugin `wp-content/plugins/urbanfox-core`, local Docker stack. Started from a template: until `theme.json` holds this project's own design, do not build pages or patterns on it ([new project steps](README.md#starting-a-new-project)).
 
 - `./validate.sh` and `./site-test.sh` both pass before a change is ready. CI runs the same scripts, and staging deploys only when Validate passes.
 - Never push to `main`, never force push. Every PR goes through the [review loop](docs/contributing/pull-requests.md#review-loop) before you report it done. Merge only low-risk PRs, only with `./merge-low-risk.sh`; Petya merges the rest ([risk categories](docs/contributing/pull-requests.md#risk-categories)).

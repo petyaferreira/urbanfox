@@ -5,7 +5,7 @@ import { open, pages, watchProblems } from './helpers.mjs';
 const root = new URL('../../', import.meta.url);
 
 test('blocks.html has every block of the plugin', () => {
-  const blocks = new URL('wp-content/plugins/panbase-core/blocks/', root);
+  const blocks = new URL('wp-content/plugins/urbanfox-core/blocks/', root);
   const content = readFileSync(new URL('blocks.html', import.meta.url), 'utf8');
   const missing = readdirSync(blocks, { withFileTypes: true })
     .filter(entry => entry.isDirectory())
@@ -46,7 +46,7 @@ test.describe('blocks', () => {
       .evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m41);
 
   test('every slider starts', async ({ page }) => {
-    const sliders = page.locator('.wp-block-panbase-slider');
+    const sliders = page.locator('.wp-block-urbanfox-slider');
     await expect(sliders).toHaveCount(4);
     for (const slider of await sliders.all()) {
       await expect(slider).toHaveClass(/swiper-initialized/);
@@ -54,14 +54,14 @@ test.describe('blocks', () => {
   });
 
   test('marquee moves by itself', async ({ page }) => {
-    const slider = page.locator('.wp-block-panbase-slider.is-marquee');
+    const slider = page.locator('.wp-block-urbanfox-slider.is-marquee');
     await expect(slider).toHaveClass(/swiper-initialized/);
     const before = await translate(slider);
     await expect.poll(() => translate(slider)).not.toBe(before);
   });
 
   test('normal slider: next and previous', async ({ page }) => {
-    const slider = page.locator('.wp-block-panbase-slider.is-normal');
+    const slider = page.locator('.wp-block-urbanfox-slider.is-normal');
     const active = slider.locator('.swiper-slide-active');
     await expect(active).toHaveText('normal 1');
     await slider.locator('.swiper-button-next').click();
@@ -75,7 +75,7 @@ test.describe('blocks', () => {
   });
 
   test('hero slider: arrows move the counter', async ({ page }) => {
-    const slider = page.locator('.wp-block-panbase-slider.is-hero-progress');
+    const slider = page.locator('.wp-block-urbanfox-slider.is-hero-progress');
     const counter = slider.locator('.swiper-page-counter');
     await expect(counter).toHaveText('1 / 5');
     await slider.locator('.swiper-button-next').click();
@@ -83,7 +83,7 @@ test.describe('blocks', () => {
   });
 
   test('vertical slider: the text menu changes slide', async ({ page }) => {
-    const slider = page.locator('.wp-block-panbase-slider.is-vertical');
+    const slider = page.locator('.wp-block-urbanfox-slider.is-vertical');
     const buttons = slider.locator('.swiper-text-nav__btn');
     await expect(buttons).toHaveCount(5);
     await buttons.nth(2).click();

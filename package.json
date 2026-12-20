@@ -1,7 +1,7 @@
 {
-    "name": "panbase",
+    "name": "urbanfox",
     "version": "1.0.0",
-    "description": "PanBase WordPress starter",
+    "description": "Urbanfox WordPress starter",
     "author": "Petya Ferreira",
     "license": "ISC",
     "scripts": {

@@ -1,4 +1,4 @@
-# How PanBase works
+# How Urbanfox works
 
 These pages describe the project as it is now (source of truth). Open the one the task needs.
 
@@ -31,16 +31,16 @@ Create these only when there is something to put in them, each with an `index.md
 ## Code map
 
 ```
-wp-content/plugins/panbase-core/
-├── panbase-core.php          ← bootstrap: constants, requires, wp_mail_from fallback,
+wp-content/plugins/urbanfox-core/
+├── urbanfox-core.php          ← bootstrap: constants, requires, wp_mail_from fallback,
 │                               rewrite rules flushed when a slug changes
 ├── languages/                ← translation files, created with the first language (docs/i18n.md)
 ├── includes/class-blocks.php ← registers the blocks from build/blocks and the block category
 └── blocks/                   ← slider, slider-slide, link-box → build/blocks
 
-wp-content/themes/panbase-theme/
+wp-content/themes/urbanfox-theme/
 ├── theme.json                ← design tokens. Replace on a new project
-├── functions.php             ← assets, editor styles, pattern category, panbase_inline_svg()
+├── functions.php             ← assets, editor styles, pattern category, urbanfox_inline_svg()
 ├── templates/, parts/        ← FSE page templates, header + footer
 ├── patterns/                 ← block patterns, incl. the site brand in header and footer
 ├── styles/blocks/            ← block style variations (JSON)

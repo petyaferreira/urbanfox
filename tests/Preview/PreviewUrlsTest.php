@@ -2,7 +2,7 @@
 /**
  * The preview container's address swap in Polylang's cached language list.
  *
- * @package PanBase
+ * @package Urbanfox
  */
 
 use PHPUnit\Framework\TestCase;
@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 require_once __DIR__ . '/../../preview/mu-plugin.php';
 
 /**
- * Tests panbase_preview_swap_url().
+ * Tests urbanfox_preview_swap_url().
  */
 class PreviewUrlsTest extends TestCase {
 
@@ -46,21 +46,21 @@ class PreviewUrlsTest extends TestCase {
 	 * Read: every cached main-site URL becomes the preview's, other fields stay.
 	 */
 	public function test_read_gives_the_preview_address(): void {
-		$this->assertSame( $this->languages( self::PREVIEW ), panbase_preview_swap_url( $this->languages( self::MAIN ), self::MAIN, self::PREVIEW ) );
+		$this->assertSame( $this->languages( self::PREVIEW ), urbanfox_preview_swap_url( $this->languages( self::MAIN ), self::MAIN, self::PREVIEW ) );
 	}
 
 	/**
 	 * Save: the preview's URLs go back to the main site's, so the shared database never holds them.
 	 */
 	public function test_save_gives_the_main_address_back(): void {
-		$this->assertSame( $this->languages( self::MAIN ), panbase_preview_swap_url( $this->languages( self::PREVIEW ), self::PREVIEW, self::MAIN ) );
+		$this->assertSame( $this->languages( self::MAIN ), urbanfox_preview_swap_url( $this->languages( self::PREVIEW ), self::PREVIEW, self::MAIN ) );
 	}
 
 	/**
 	 * No transient (false) and an unreadable main address change nothing.
 	 */
 	public function test_nothing_to_swap_changes_nothing(): void {
-		$this->assertFalse( panbase_preview_swap_url( false, self::MAIN, self::PREVIEW ) );
-		$this->assertSame( $this->languages( self::MAIN ), panbase_preview_swap_url( $this->languages( self::MAIN ), '', self::PREVIEW ) );
+		$this->assertFalse( urbanfox_preview_swap_url( false, self::MAIN, self::PREVIEW ) );
+		$this->assertSame( $this->languages( self::MAIN ), urbanfox_preview_swap_url( $this->languages( self::MAIN ), '', self::PREVIEW ) );
 	}
 }

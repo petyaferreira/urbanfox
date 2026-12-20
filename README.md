@@ -1,4 +1,4 @@
-# PanBase
+# Urbanfox
 
 A WordPress starter: custom block theme, custom plugin with three reusable
 blocks, Docker local dev with Mailpit, WordPress coding standards with a
@@ -32,15 +32,15 @@ npm install               # prettier (the pre-commit hook needs it) and the site
 Then in a **second terminal**, build both bundles:
 
 ```bash
-cd wp-template/wp-content/themes/panbase-theme
+cd wp-template/wp-content/themes/urbanfox-theme
 npm install && npm run build
 
-cd ../../plugins/panbase-core
+cd ../../plugins/urbanfox-core
 npm install && npm run build
 ```
 
 Then open `http://localhost:8080`, run the WordPress installer, and activate
-**PanBase** and **PanBase Core** in wp-admin.
+**Urbanfox** and **Urbanfox Core** in wp-admin.
 
 Default ports from `.env.example`: WordPress 8080, MySQL 8081, phpMyAdmin 8082,
 Mailpit 8083. A renamed project uses whatever `--ports` you gave it.
@@ -110,9 +110,9 @@ all three:
 
 | Form | Used for | Becomes |
 |---|---|---|
-| `panbase` | folders, text domains, block namespace, function and hook prefixes, option keys, package names | `tryllejan` |
-| `PANBASE` | PHP constants | `TRYLLEJAN` |
-| `PanBase` | class prefixes, `@package` tags, display names | `Tryllejan` |
+| `urbanfox` | folders, text domains, block namespace, function and hook prefixes, option keys, package names | `tryllejan` |
+| `URBANFOX` | PHP constants | `TRYLLEJAN` |
+| `Urbanfox` | class prefixes, `@package` tags, display names | `Tryllejan` |
 
 The script refuses to run on a dirty git tree, because `git diff` is how you
 review what it did. It writes `.env` with your port block, and deletes itself
@@ -243,8 +243,8 @@ server yet, and a deploy job that fails on every push until you get round to
 setting it up trains you to ignore red builds. Set the variable last, once the
 server exists and the five secrets are in place.
 
-The `panbase` template repo itself must never set it. The template has no site
-and deploys nowhere.
+The template repo itself must never set it. The template has no site and deploys
+nowhere.
 
 With the variable set, push to `main` and the staging deploy runs. Production is
 manual: Actions → Deploy to server → Run workflow → production.
@@ -303,7 +303,7 @@ instead (it starts with `sk-ant-`) and change the input in both workflow files:
 +          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
-**A secret is not inherited from a template.** Creating a repo from `panbase`
+**A secret is not inherited from a template.** Creating a repo from the template
 copies the workflow files and nothing else, so every new project needs its own
 token set. The same applies to the `DEPLOY_*` secrets above.
 
@@ -334,8 +334,8 @@ Merge that PR first. Every PR after it, as long as it leaves
 | Ecosystem | Directory | Covers |
 |---|---|---|
 | npm | `/` | Prettier (pre-commit hook), Playwright (site test) |
-| npm | `/wp-content/plugins/panbase-core` | plugin build (`@wordpress/scripts`) |
-| npm | `/wp-content/themes/panbase-theme` | theme build (`@wordpress/scripts`) |
+| npm | `/wp-content/plugins/urbanfox-core` | plugin build (`@wordpress/scripts`) |
+| npm | `/wp-content/themes/urbanfox-theme` | theme build (`@wordpress/scripts`) |
 | Composer | `/` | the WordPress plugins from wpackagist, PHPCS, PHPUnit, WP-CLI's translation commands |
 
 Dependabot opens one PR per outdated dependency, and one straight away when a
@@ -485,8 +485,8 @@ composer run phpcs     # PHPCS only
 composer run phpcbf    # auto-fix
 ```
 
-WordPress-Extra ruleset. Text domains: `panbase-theme` in the theme,
-`panbase-core` in the plugin. `./validate.sh` runs PHPCS with every other check,
+WordPress-Extra ruleset. Text domains: `urbanfox-theme` in the theme,
+`urbanfox-core` in the plugin. `./validate.sh` runs PHPCS with every other check,
 and CI runs the same script. `setup-hooks.sh` installs a pre-commit hook that
 blocks violations on staged PHP files, and `composer install` runs it for you.
 
@@ -512,9 +512,9 @@ as pickable options, so unused ones are clutter the client has to ignore.
 after the project, so it is separated from core's blocks and patterns in the
 inserter.
 
-Blocks: the category is registered in `PanBase_Blocks::register_category()` via
+Blocks: the category is registered in `Urbanfox_Blocks::register_category()` via
 the `block_categories_all` filter, and every `block.json` sets
-`"category": "panbase"`. It is prepended, so it sits above Text, Media and
+`"category": "urbanfox"`. It is prepended, so it sits above Text, Media and
 Design in the inserter.
 
 Patterns: the category is registered in the theme's `functions.php` on `init`
@@ -523,8 +523,8 @@ priority matters. WordPress registers theme patterns on `init` at the default
 priority, and a pattern naming a category that does not exist yet is dropped
 from the inserter's category list.
 
-Both use the slug `panbase` and the label `PanBase`, so the rename script
-handles them like everything else. Add `featured` alongside `panbase` in a
+Both use the slug `urbanfox` and the label `Urbanfox`, so the rename script
+handles them like everything else. Add `featured` alongside `urbanfox` in a
 pattern header if you also want it in the inserter's Featured tab.
 
 **Translatable strings.** Every text a user sees goes through a translation

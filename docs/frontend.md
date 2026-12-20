@@ -6,8 +6,8 @@
 
 | Folder | What | Built to |
 |---|---|---|
-| `panbase-core/blocks/` | Block sources (block.json, edit.js, view.js, render.php, style.scss) | `build/blocks/` |
-| `panbase-theme/resources/` | Theme JS and SCSS | `public/` |
+| `urbanfox-core/blocks/` | Block sources (block.json, edit.js, view.js, render.php, style.scss) | `build/blocks/` |
+| `urbanfox-theme/resources/` | Theme JS and SCSS | `public/` |
 
 Both outputs are gitignored, and CI builds them on deploy. Never edit them by hand.
 
@@ -19,11 +19,11 @@ Blocks are registered from `build/blocks`, not `blocks/`: nothing appears in the
 
 | Block | What it does |
 |---|---|
-| `panbase/slider` | Four behaviours: `normal`, `marquee`, `vertical`, `hero-progress`. Built on Swiper, started by the Interactivity API in `view.js` |
-| `panbase/slider-slide` | One slide. Only allowed inside `panbase/slider` |
-| `panbase/link-box` | Turns everything inside it into one link. No other links or buttons inside it |
+| `urbanfox/slider` | Four behaviours: `normal`, `marquee`, `vertical`, `hero-progress`. Built on Swiper, started by the Interactivity API in `view.js` |
+| `urbanfox/slider-slide` | One slide. Only allowed inside `urbanfox/slider` |
+| `urbanfox/link-box` | Turns everything inside it into one link. No other links or buttons inside it |
 
-**Adding a block:** a new folder in `blocks/` with a `block.json`. `PanBase_Blocks::register_blocks()` picks up every built block by itself. Set `"category": "panbase"` and `"textdomain": "panbase-core"`, and add the block to `tests/site/blocks.html`, or the [site test](../README.md#site-test) fails.
+**Adding a block:** a new folder in `blocks/` with a `block.json`. `Urbanfox_Blocks::register_blocks()` picks up every built block by itself. Set `"category": "urbanfox"` and `"textdomain": "urbanfox-core"`, and add the block to `tests/site/blocks.html`, or the [site test](../README.md#site-test) fails.
 
 **Directives take no suffix unless WordPress documents one.** `data-wp-init--setup` stopped working in WordPress 7.2 and no slider started. It is `data-wp-init`.
 
@@ -44,16 +44,16 @@ Install from npm with an exact version (`"swiper": "14.5.0"`, not `^14.5.0`) and
 
 ## Block and pattern category
 
-Every block and pattern of ours goes in the project category, slug `panbase`, so it is easy to find in the inserter.
+Every block and pattern of ours goes in the project category, slug `urbanfox`, so it is easy to find in the inserter.
 
-- **Blocks:** `PanBase_Blocks::register_category()` registers it first in the list; each `block.json` sets `"category": "panbase"`.
-- **Patterns:** `panbase_register_pattern_category()` in the theme's `functions.php`; each pattern has `Categories: panbase` in its header. It runs on `init` at priority 9 because theme patterns register at the default priority, and a pattern naming a category that does not exist yet is dropped from the category list. Add `featured` next to `panbase` to also show it under Featured.
+- **Blocks:** `Urbanfox_Blocks::register_category()` registers it first in the list; each `block.json` sets `"category": "urbanfox"`.
+- **Patterns:** `urbanfox_register_pattern_category()` in the theme's `functions.php`; each pattern has `Categories: urbanfox` in its header. It runs on `init` at priority 9 because theme patterns register at the default priority, and a pattern naming a category that does not exist yet is dropped from the category list. Add `featured` next to `urbanfox` to also show it under Featured.
 
 Patterns that only exist for a template part have `Inserter: no`.
 
 ## Block style variations
 
-JSON partials in `wp-content/themes/panbase-theme/styles/blocks/`.
+JSON partials in `wp-content/themes/urbanfox-theme/styles/blocks/`.
 
 - Plain declarations go in the JSON. Use SCSS only when the rule needs a media query or a selector the JSON cannot express: WordPress strips `@media` out of block style JSON `css`.
 - Never split one style across both. `05-no-padding-mobile.json` has an empty `"css": ""` and all its rules are in `screen.scss`. The empty key is deliberate: the variation needs it to register.
@@ -67,19 +67,19 @@ A removed colour slug fails silently. After changing the palette, search for the
 
 ```bash
 grep -rnE 'forest|fern|meadow|amber|golden|bark|cream|pebble|charcoal|fjord' \
-  wp-content/themes/panbase-theme/{parts,patterns,resources}
+  wp-content/themes/urbanfox-theme/{parts,patterns,resources}
 ```
 
 ## Fonts
 
-Self-hosted woff2 files, declared in `theme.json`. How to replace them, and why not the Google CDN: the theme's [assets/fonts/README.md](../wp-content/themes/panbase-theme/assets/fonts/README.md).
+Self-hosted woff2 files, declared in `theme.json`. How to replace them, and why not the Google CDN: the theme's [assets/fonts/README.md](../wp-content/themes/urbanfox-theme/assets/fonts/README.md).
 
 ## Logo
 
-`assets/img/site-mark.svg`, inlined by the `site-brand` and `site-brand-footer` patterns through `panbase_inline_svg()`. Replace the file to change the logo. Not the Site Logo block ([decision 0005](decisions/0005-logo-in-the-theme.md)).
+`assets/img/site-mark.svg`, inlined by the `site-brand` and `site-brand-footer` patterns through `urbanfox_inline_svg()`. Replace the file to change the logo. Not the Site Logo block ([decision 0005](decisions/0005-logo-in-the-theme.md)).
 
-`panbase_inline_svg()` prints the file unescaped: only pass it a path written in theme code.
+`urbanfox_inline_svg()` prints the file unescaped: only pass it a path written in theme code.
 
 ## Editor styles for non-admins
 
-`panbase_editor_global_styles()` in `functions.php` hands the editor the `theme.json` styles up front, so editors who are not administrators do not see the page jump from raw HTML to the real layout. `isGlobalStyles` must stay `false` there, however wrong it looks; the comment in the function says why.
+`urbanfox_editor_global_styles()` in `functions.php` hands the editor the `theme.json` styles up front, so editors who are not administrators do not see the page jump from raw HTML to the real layout. `isGlobalStyles` must stay `false` there, however wrong it looks; the comment in the function says why.
