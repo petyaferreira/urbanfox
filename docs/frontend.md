@@ -78,6 +78,12 @@ Self-hosted woff2 files, declared in `theme.json`. How to replace them, and why 
 
 `assets/img/site-mark.svg`, inlined by the `site-brand` and `site-brand-footer` patterns through `urbanfox_inline_svg()`. Replace the file to change the logo. Not the Site Logo block ([decision 0005](decisions/0005-logo-in-the-theme.md)).
 
+The mark is Polina's geometric fox in its own colours, not `currentColor`: the fox is white with black lines, so it works on light and dark backgrounds alike. It is inlined twice on every page (header and footer), so the file must not contain `id` attributes: no `clipPath`, `mask` or gradients with an id.
+
+The favicon (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`) is in `assets/img/favicon/` and printed by `urbanfox_favicon()` in `functions.php`. A Site Icon set under Settings → General replaces it ([decision 0017](decisions/0017-favicon-in-the-theme.md)).
+
+`screenshot.png` in the theme root is the cover shown under Appearance → Themes (1200×900).
+
 `urbanfox_inline_svg()` prints the file unescaped: only pass it a path written in theme code.
 
 ## Editor styles for non-admins

@@ -20,8 +20,9 @@ Decisions already taken, so nobody proposes the opposite again without knowing w
 | [0014](0014-polylang-for-multilingual-sites.md) | Polylang (free) is in every project | 19 Dec 2026 |
 | [0015](0015-no-checking-hooks-in-claude-code.md) | No Claude Code hooks that check code; `./validate.sh` and the pre-commit hook do that | 19 Dec 2026 |
 | [0016](0016-daily-cleanup-from-session-start-hook.md) | The first Claude Code session of the day removes merged worktrees, from a `SessionStart` hook | 19 Dec 2026 |
+| [0017](0017-favicon-in-the-theme.md) | The favicon ships in the theme, not through the Site Icon setting | 21 Dec 2026 |
 
-These sixteen come from the template. A project continues with 0017.
+0001 to 0016 come from the template. The project's own start at 0017.
 
 ## Format
 
