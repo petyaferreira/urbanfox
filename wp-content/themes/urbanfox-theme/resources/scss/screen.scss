@@ -126,9 +126,8 @@ body {
 // per environment and would carry a different ID in each; a file in the theme
 // deploys with the code and is identical everywhere.
 //
-// An SVG drawn with fill="currentColor" takes the colour of whatever it sits
-// inside, so one file works on a dark and a light background. A mark with its
-// own fixed colours simply keeps them.
+// The Urban Fox mark keeps its own colours: a white fox with black lines, so
+// it reads on a dark and a light background alike.
 .site-brand {
   display: inline-flex;
   align-items: center;

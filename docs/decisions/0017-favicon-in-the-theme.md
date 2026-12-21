@@ -1,6 +1,6 @@
 # 0017: The favicon ships in the theme, not through the Site Icon setting
 
-Decided 21 December 2026.
+Decided 21 December 2026 ([#15](https://github.com/petyaferreira/urbanfox/issues/15)).
 
 ## Decision
 

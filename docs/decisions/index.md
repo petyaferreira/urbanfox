@@ -22,7 +22,7 @@ Decisions already taken, so nobody proposes the opposite again without knowing w
 | [0016](0016-daily-cleanup-from-session-start-hook.md) | The first Claude Code session of the day removes merged worktrees, from a `SessionStart` hook | 19 Dec 2026 |
 | [0017](0017-favicon-in-the-theme.md) | The favicon ships in the theme, not through the Site Icon setting | 21 Dec 2026 |
 
-0001 to 0016 come from the template. The project's own start at 0017.
+0001 to 0016 come from the template. Project decisions start at 0017.
 
 ## Format
 
