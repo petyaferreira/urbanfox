@@ -171,3 +171,28 @@ function urbanfox_inline_svg( string $relative_path ): string {
 
 	return $cache[ $relative_path ];
 }
+
+/**
+ * Print the favicon shipped with the theme.
+ *
+ * The files live in assets/img/favicon/, so the favicon deploys with the code
+ * and is the same on local, staging and production, like the logo. The Site
+ * Icon setting would need an upload in every environment.
+ *
+ * A Site Icon set in WordPress still wins: WordPress prints its own tags then,
+ * and this prints nothing, so a browser never gets two competing icons.
+ *
+ * @return void
+ */
+function urbanfox_favicon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+
+	$dir = get_theme_file_uri( 'assets/img/favicon' );
+
+	printf( '<link rel="icon" href="%s" sizes="any">' . "\n", esc_url( $dir . '/favicon.ico' ) );
+	printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( $dir . '/favicon.svg' ) );
+	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $dir . '/apple-touch-icon.png' ) );
+}
+add_action( 'wp_head', 'urbanfox_favicon' );

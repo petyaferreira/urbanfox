@@ -76,7 +76,13 @@ Self-hosted woff2 files, declared in `theme.json`. How to replace them, and why 
 
 ## Logo
 
-`assets/img/site-mark.svg`, inlined by the `site-brand` and `site-brand-footer` patterns through `urbanfox_inline_svg()`. Replace the file to change the logo. Not the Site Logo block ([decision 0005](decisions/0005-logo-in-the-theme.md)).
+Two files, inlined through `urbanfox_inline_svg()`: `assets/img/site-mark-head.svg` (the fox's head) by the `site-brand` pattern in the header, and `assets/img/site-mark.svg` (the full fox) by `site-brand-footer`. At the header's 50px the full fox is too busy to read, so the header shows only the head. Replace the files to change the logo. Not the Site Logo block ([decision 0005](decisions/0005-logo-in-the-theme.md)).
+
+The mark is Polina's geometric fox in its own colours, not `currentColor`: the fox is white with black lines, so it works on light and dark backgrounds alike. Neither file may contain `id` attributes (no `clipPath`, `mask` or gradients with an id): if a file is ever inlined twice on one page, the ids would clash.
+
+The favicon (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`) is in `assets/img/favicon/` and printed by `urbanfox_favicon()` in `functions.php`. A Site Icon set under Settings → General replaces it ([decision 0017](decisions/0017-favicon-in-the-theme.md)).
+
+`screenshot.png` in the theme root is the cover shown under Appearance → Themes (1200×900). When you replace it, raise `Version` in `style.css`: WordPress loads the cover as `screenshot.png?ver=<Version>`, so with the same version browsers keep showing the old image.
 
 `urbanfox_inline_svg()` prints the file unescaped: only pass it a path written in theme code.
 

@@ -44,7 +44,7 @@ wp-content/themes/urbanfox-theme/
 ├── templates/, parts/        ← FSE page templates, header + footer
 ├── patterns/                 ← block patterns, incl. the site brand in header and footer
 ├── styles/blocks/            ← block style variations (JSON)
-├── assets/                   ← fonts, logo mark
+├── assets/                   ← fonts, logo mark, favicon
 └── resources/                ← theme JS/SCSS → public/
 
 .github/

@@ -4,7 +4,7 @@
  * Slug: urbanfox-theme/site-brand-footer
  * Categories: urbanfox
  * Inserter: no
- * Description: The mark on its own, larger, linked to the homepage. Used in the footer. Swap the file for a full logo with wordmark if the project has one.
+ * Description: The full fox on its own, larger, linked to the homepage. Used in the footer.
  *
  * @package urbanfox-theme
  */
