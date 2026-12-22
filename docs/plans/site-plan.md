@@ -76,7 +76,7 @@ Questions 1 to 8 are answered (below the table); what is left is under “Still 
 | 2 | Where does it operate: one city, several, or online? | Polina | Local SEO, Google Business Profile, contact page |
 | 3 | What should a visitor do on the site? (call, book, send a form, buy, follow on Instagram) | Polina | Calls to action, forms, whether booking or a shop is needed |
 | 4 | Are prices public? (one of the posters showed prices) | Polina | A pricing page, structured data for offers |
-| 5 | Bulgarian only, or Bulgarian and English? | Polina | Polylang setup, double the content work if English |
+| 5 | Bulgarian only, or Bulgarian and English? | Polina | Language setup, double the content work if English |
 | 6 | Who writes the texts, and who provides photos? | Petya and Polina | Content timeline, the biggest risk to the launch date |
 | 7 | Which domain? Is one already registered? | Polina | Hosting, email, SEO (the domain is part of the brand) |
 | 8 | Which host? | Petya | Deploy setup, PHP version check |
@@ -95,7 +95,7 @@ Questions 1 to 8 are answered (below the table); what is left is under “Still 
 * **Extra services:** each has one price that Polina sets.
 * **Orders:** every request becomes an order on an Orders page in wp-admin. Polina sees who ordered and which items and packages, and can add or remove items, change quantities, and remove or change any fee, for example drop the delivery fee. Every change to an order emails a confirmation to both Polina and the customer.
 
-- **Question 5:** Bulgarian and English, with no paid plugins. Free Polylang can’t translate WooCommerce, so TranslatePress (free, one extra language) replaces it. English pages keep the Bulgarian address under `/en/`, and English search titles need the paid SEO Pack; both are accepted. Recorded in the repo as decisions 0018 (WooCommerce) and 0019 (TranslatePress).
+- **Question 5:** Bulgarian and English, with no paid plugins. Free Polylang can’t translate WooCommerce, so TranslatePress (free, one extra language) replaces it. English pages keep the Bulgarian address under `/en/`, and English search titles need the paid SEO Pack; both are accepted. Recorded as decisions 0018 (WooCommerce) and 0019 (TranslatePress) in PR #25.
 
 * **Question 6:** Petya and Claude write example content for all pages and use free photos; Polina updates both once she has access.
 
@@ -255,7 +255,7 @@ For a local business, most search traffic comes from people nearby searching for
 
 - A title of up to about 60 characters with the main keyword and “Urban Fox”; a meta description of up to about 155 characters that makes people click.
 - One H1 with the keyword, clear H2s, the keyword early in the text, written for people first.
-- URLs in Latin letters (`/uslugi/` rather than `/услуги/`): Cyrillic URLs turn into long `%D1%83…` strings when copied and shared. Polylang sets slugs per language.
+- URLs in Latin letters (`/uslugi/` rather than `/услуги/`): Cyrillic URLs turn into long `%D1%83…` strings when copied and shared. Free TranslatePress keeps one address for both languages, so English pages use the Bulgarian address under /en/ (see “Addresses”).
 - Internal links between related services, and from the home page to every service.
 - Alt text on every image, describing what is in it.
 
@@ -265,7 +265,7 @@ For a local business, most search traffic comes from people nearby searching for
 - XML sitemap, submitted to Google Search Console and Bing Webmaster Tools at launch.
 - Structured data: `LocalBusiness` (address, hours, phone, geo, logo), `Organization`, `BreadcrumbList`; `FAQPage` where a page has real questions and answers.
 - Social sharing previews (Open Graph): the share image made with the logo files, a title and a description per page.
-- If English is added: `hreflang` links between the two languages (Polylang does this).
+- If English is added: `hreflang` links between the two languages (TranslatePress adds them).
 - **Staging must stay out of Google:** password-protected or `noindex`, checked before the first deploy. Production must not be `noindex` at launch: check “Discourage search engines” is off.
 - If an old site or old URLs exist, 301 redirects from each old URL to its new page.
 
