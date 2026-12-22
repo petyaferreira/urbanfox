@@ -10,9 +10,9 @@
 
 ?>
 
-<!-- wp:group {"metadata":{"name":"Text and CTA"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|extra-large","bottom":"var:preset|spacing|extra-large"}}},"backgroundColor":"meadow","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Text and CTA"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|extra-large","bottom":"var:preset|spacing|extra-large"}}},"backgroundColor":"primary-soft","layout":{"type":"constrained"}} -->
 <div
-	class="wp-block-group alignfull has-meadow-background-color has-background"
+	class="wp-block-group alignfull has-primary-soft-background-color has-background"
 	style="padding-top:var(--wp--preset--spacing--extra-large);padding-bottom:var(--wp--preset--spacing--extra-large)"
 >
 	<!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
@@ -34,10 +34,10 @@
 
 	<!-- wp:buttons -->
 	<div class="wp-block-buttons">
-		<!-- wp:button {"backgroundColor":"forest","textColor":"white","className":"","style":{"elements":{"link":{"color":{"text":"var:preset|color|white"}}}}} -->
+		<!-- wp:button {"backgroundColor":"secondary","textColor":"white","className":"","style":{"elements":{"link":{"color":{"text":"var:preset|color|white"}}}}} -->
 		<div class="wp-block-button">
 		<a
-			class="wp-block-button__link has-white-color has-forest-background-color has-text-color has-background has-link-color wp-element-button"
+			class="wp-block-button__link has-white-color has-secondary-background-color has-text-color has-background has-link-color wp-element-button"
 			href="<?php echo esc_url( home_url( '/login' ) ); ?>"
 			>Opret en begivenhed</a
 		>

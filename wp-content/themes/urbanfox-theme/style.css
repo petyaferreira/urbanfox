@@ -1,21 +1,15 @@
 /*
 Theme Name: Urbanfox
 Theme URI: https://example.com
-Description: Starter block theme. Replace theme.json with this project's design system before building anything.
-Version: 1.1.0
+Description: Block theme for Urban Fox. Design tokens in theme.json, rules in docs/design/design-system.md.
+Version: 1.2.0
 Author: Petya Ferreira
 Text Domain: urbanfox-theme
 */
 
 /*
- * FIRST STEP ON A NEW PROJECT
- *
- * theme.json ships with the template's own palette, typography scale and
- * spacing. It is a working starting point, not this project's design. Replace
- * the palette and font families before building any pages, otherwise the site
- * launches wearing the template's clothes.
- *
- * Fonts are not committed. See assets/fonts/README.md.
+ * The design system (colours, fonts, sizes) lives in theme.json, and the rules
+ * for using it in docs/design/design-system.md at the repository root.
  *
  * All theme styles are compiled from resources/ into public/. Do not add CSS
  * to this file; it exists for the header above.
