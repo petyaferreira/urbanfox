@@ -17,10 +17,12 @@ Decisions already taken, so nobody proposes the opposite again without knowing w
 | [0011](0011-php-84-everywhere.md) | One PHP version everywhere, 8.4 by default | 19 Dec 2026 |
 | [0012](0012-unit-tests-without-wordpress.md) | Tests run with plain PHPUnit and stand-ins, not the WordPress test suite | 19 Dec 2026 |
 | [0013](0013-translation-tools-from-composer.md) | WP-CLI's translation commands come from Composer | 19 Dec 2026 |
-| [0014](0014-polylang-for-multilingual-sites.md) | Polylang (free) is in every project | 19 Dec 2026 |
+| [0014](0014-polylang-for-multilingual-sites.md) | Polylang (free) is in every project. Replaced on Urbanfox by [0019](0019-translatepress-for-urbanfox.md) | 19 Dec 2026 |
 | [0015](0015-no-checking-hooks-in-claude-code.md) | No Claude Code hooks that check code; `./validate.sh` and the pre-commit hook do that | 19 Dec 2026 |
 | [0016](0016-daily-cleanup-from-session-start-hook.md) | The first Claude Code session of the day removes merged worktrees, from a `SessionStart` hook | 19 Dec 2026 |
 | [0017](0017-favicon-in-the-theme.md) | The favicon ships in the theme, not through the Site Icon setting | 21 Dec 2026 |
+| [0018](0018-woocommerce-for-rental-orders.md) | WooCommerce runs the rental catalogue and the quote orders, without online payment | 22 Dec 2026 |
+| [0019](0019-translatepress-for-urbanfox.md) | TranslatePress (free) replaces Polylang on Urbanfox, for Bulgarian and English | 22 Dec 2026 |
 
 0001 to 0016 come from the template. Project decisions start at 0017.
 
