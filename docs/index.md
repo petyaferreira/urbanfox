@@ -19,13 +19,13 @@ Add a page here when the project gets a topic of its own (a data model, user rol
 | [principles/](principles/index.md) | Rules for how we build, each with an example from this repo |
 | [design/](design/index.md) | The design system: colours, fonts, buttons, logo |
 | [decisions/](decisions/index.md) | Decisions already taken, with the reason. Check before proposing a big change |
+| [plans/](plans/index.md) | Plans for work that needs several PRs: the site plan |
+| [business/](business/index.md) | Not about code: the plan summary for Polina |
 
 Create these only when there is something to put in them, each with an `index.md`:
 
 | Folder | What goes in it |
 |---|---|
-| `plans/` | Plans for features that need several PRs, while they are being built |
-| `business/` | Not about code: GDPR, naming, pricing |
 | `history/` | Frozen: finished plans and old specs. Never a description of the code now |
 
 ## Code map
