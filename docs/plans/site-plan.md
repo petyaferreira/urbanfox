@@ -131,7 +131,7 @@ Content is the critical path: the build can run alongside it, but the site canno
 | Каталог / Catalogue | `/katalog/` | All rental items, filterable by category, each with photo, price per event and “add to quote list” |
 | Category pages | `/katalog/sadove/`, `/katalog/masi-i-stolove/`, `/katalog/shatri/` | Tableware (cups, glasses, plates, cutlery), tables and chairs, tents. Each with a short intro text written for search |
 | Item page | one per item | Photos, description, price per event, minimum quantity, size or capacity, related items |
-| Пакети / Packages | `/paketi/` | Ready packages by party size, for example 20, 50 and 100 guests, each with its contents and one price |
+| Комплекти / Packages | `/komplekti/` | Ready packages by party size, for example 20, 50 and 100 guests, each with its contents and one price |
 | Услуги / Services | `/uslugi/` | Delivery and pickup, setup, washing: what each includes and its price; that self pickup and self wash are free |
 | Как работи / How it works | `/kak-raboti/` | Choose, send a request, Polina confirms, pick up or delivery, return. Dates, cleaning, breakage in plain words |
 | За нас / About | `/za-nas/` | Polina, why reusable, how much plastic one party saves, the fox |
