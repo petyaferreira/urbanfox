@@ -35,9 +35,9 @@ The work in priority order, each line one GitHub issue (or a group of issues whe
 8. Example content for all pages in Bulgarian and English, with Unsplash or Pexels photos and a list of each photo’s source. Example prices and terms marked as examples.
 9. Contact form: Fluent Forms with a consent checkbox and spam protection without reCAPTCHA.
 
-**Priority 3: online (production on Polina’s own Nordicway account once she has bought it and urbanfox.bg; staging there too, or on Petya’s account until then)**
+**Priority 3: online (staging and production on Polina’s own Nordicway account once she has bought it and urbanfox.bg; a test site on Petya’s account until then)**
 
-10. Staging on Petya’s Nordicway account, on a subdomain of one of her domains, as soon as the theme shows something worth reviewing: GitHub environment and secrets, `DEPLOY_ENABLED`, password and `noindex` on staging.
+10. Done (#36, 22 December 2026): a test site on Petya’s Nordicway account, `urbanfox.allevandreture.dk`, with a password and `noindex`, deployed by hand ([deployment.md](../deployment.md#test-site)). Next, when Polina has bought the hosting and the domain (#46): staging and production on her account, automatic deploys to staging, and the test site removed.
 11. Email on the domain: FluentSMTP, SPF, DKIM and DMARC; test the request emails.
 
 **Priority 4: before launch**
@@ -62,7 +62,7 @@ The technical base and the brand are done; no page content exists yet, and nothi
 | Plugins | Fluent Forms and FluentSMTP installed; FluentSMTP not configured yet |
 | Pages and content | Not started. The theme still holds the template’s demo patterns, in Danish and English |
 | Languages | TranslatePress (free) replaces Polylang (decision 0019, issue #24); languages not set yet |
-| Hosting and domain | Decided: urbanfox.bg (name checks clean) on Polina’s own Nordicway account. Not bought yet. The automatic deploy is built but switched off |
+| Hosting and domain | Decided: urbanfox.bg (name checks clean) on Polina’s own Nordicway account. Not bought yet (#46). A test site runs on Petya’s account. The deploy works and is started by hand; the automatic one is switched off |
 
 Open issues that are small and ready: favicon in wp-admin (#18), orange favicon (#21), logo script into the repo (#22), fallback theme (#17).
 
@@ -105,7 +105,7 @@ None of these blocks the start of the build: example content stands in until Pol
 
 | Question | Who answers | Blocks |
 | --- | --- | --- |
-| Polina’s go-ahead to buy urbanfox.bg and her own Nordicway account (host decided: Nordicway) | Polina | Production only; staging runs on Petya’s account |
+| Polina’s go-ahead to buy urbanfox.bg and her own Nordicway account (host decided: Nordicway) | Polina | Permanent staging and production (#46); the test site runs on Petya’s account |
 | Launch date, or an event to launch for | Polina | The schedule |
 | Which accounts exist: Facebook page, Google Business Profile, an email address | Polina | Social links, local SEO |
 | Deposit: answered, a fixed €20 per order that Polina can change (Petya, 22 December 2026) | Polina | Rental terms, the request form |
@@ -308,7 +308,7 @@ Sources: [Register.BG](https://www.register.bg/), [urbanfox.tv](http://www.urban
 
 ## Domain and hosting
 
-Decided (Petya, 22 December 2026): Nordicway. Urban Fox is a hobby site for now: Polina has no company, so there is no VAT, no company details and no company registrant. Polina buys her own Nordicway PLUS+ account as a private person and gives Petya access to it, the same way as Petya’s other client sites work. She also registers urbanfox.bg herself as a private person. Together about €77 a year (about €47 hosting from year two, about €30 domain). Staging can start on Petya’s own Nordicway account before Polina’s is ready. Nordicway was chosen over a Bulgarian host (about €150 a year) because Allevandreture already runs there on the same template, so the deploy, SSH and PHP 8.4 are proven (PHP 8.4 runs on Petya’s other sites there), and Petya handles the Danish-language support. Prices below were read on 22 December 2026 and include VAT unless marked.
+Decided (Petya, 22 December 2026): Nordicway. Urban Fox is a hobby site for now: Polina has no company, so there is no VAT, no company details and no company registrant. Polina buys her own Nordicway PLUS+ account as a private person and gives Petya access to it, the same way as Petya’s other client sites work. She also registers urbanfox.bg herself as a private person. Together about €77 a year (about €47 hosting from year two, about €30 domain). Until then a test site runs on Petya’s own Nordicway account (#36). Nordicway was chosen over a Bulgarian host (about €150 a year) because Allevandreture already runs there on the same template, so the deploy, SSH and PHP 8.4 are proven (PHP 8.4 runs on Petya’s other sites there), and Petya handles the Danish-language support. Prices below were read on 22 December 2026 and include VAT unless marked.
 
 **The domain: urbanfox.bg**
 
@@ -361,13 +361,13 @@ Sources: [ICDSoft hosting](https://www.icdsoft.com/en/hosting), [ICDSoft .bg dom
 
 ## Phase 4: hosting, deploy and launch
 
-The deploy pipeline is already built; it needs a host, a domain and its secrets. Staging should be online early in Phase 2, so Polina reviews real pages on a real address, not screenshots.
+The deploy pipeline is built and works: it deploys to a test site on Petya’s account (#36), so Polina can review real pages on a real address, not screenshots. The steps below are for the permanent sites on Polina’s account (#46).
 
 **Set up once**
 
-1. Hosting: Nordicway. Staging on Petya’s account now; Polina’s own PLUS+ account, bought as a private person, with access for Petya; staging can start on Petya’s account (see “Domain and hosting”).
+1. Hosting: Nordicway, on Polina’s own PLUS+ account, bought as a private person, with access for Petya (see “Domain and hosting”).
 2. Domain (question 7) and DNS. Staging on a subdomain, for example `staging.<domain>`, behind a password.
-3. GitHub: environments `staging` and `production` with the deploy secrets, then the `DEPLOY_ENABLED` variable set to `true` (README, Deploy setup).
+3. GitHub: environments `staging` (now pointing at the test site) and `production` with the deploy secrets, then the `DEPLOY_ENABLED` variable set to `true` (README, Deploy setup).
 4. WordPress installed on both, with the plugins activated in wp-admin after the first deploy.
 5. Email on the domain (for example `hello@<domain>`), FluentSMTP connected to it, and SPF, DKIM and DMARC records in DNS so the contact form’s mail doesn’t land in spam.
 6. Content: pages are built on staging, then the database and uploads are copied to production once, before launch (WP-CLI export and search-replace of the URL).
