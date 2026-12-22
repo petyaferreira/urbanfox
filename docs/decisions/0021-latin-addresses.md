@@ -4,7 +4,7 @@ Decided 22 December 2026 with Petya ([#26](https://github.com/petyaferreira/urba
 
 ## Decision
 
-Every page, category and product address is the Bulgarian word written in Latin letters, following the official Bulgarian transliteration (ъ → a, щ → sht, ю → yu): `/katalog/sadove/`, `/vaprosi/`. English pages use the same address under `/en/`. A filter in `urbanfox-core` transliterates Cyrillic titles into the address automatically, so a new product needs no hand-typed address.
+Every page, category and product address is the Bulgarian word written in Latin letters, following the official Bulgarian transliteration (ъ → a, щ → sht, ю → yu, and ия at the end of a word → ia): `/katalog/sadove/`, `/vaprosi/`. English pages use the same address under `/en/`. A filter in `urbanfox-core` transliterates Cyrillic titles into the address automatically, so a new product needs no hand-typed address.
 
 ## Why
 
