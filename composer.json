@@ -52,7 +52,7 @@
         "wpackagist-plugin/icon-block": "^2.0",
         "wpackagist-plugin/fluent-smtp": "^2.2",
         "wpackagist-plugin/webp-converter-for-media": "^6.6",
-        "wpackagist-plugin/polylang": "^3.8"
+        "wpackagist-plugin/translatepress-multilingual": "^3.4"
     },
     "require-dev": {
         "wp-coding-standards/wpcs": "^3.1",

@@ -5,7 +5,7 @@ These pages describe the project as it is now (source of truth). Open the one th
 | Topic | Page |
 |---|---|
 | Blocks, patterns, block styles, design tokens, fonts, logo, where CSS and JS go | [frontend.md](frontend.md) |
-| Languages: Polylang, translation functions, generating `.po`/`.mo`/`.json` files | [i18n.md](i18n.md) |
+| Languages: TranslatePress, translation functions, generating `.po`/`.mo`/`.json` files | [i18n.md](i18n.md) |
 | CI, deploy, environments, installing plugins, email | [deployment.md](deployment.md) |
 | First-time setup: new project, deploy keys, Claude review, Dependabot settings | [README.md](../README.md) |
 
@@ -34,7 +34,8 @@ Create these only when there is something to put in them, each with an `index.md
 wp-content/plugins/urbanfox-core/
 ├── urbanfox-core.php          ← bootstrap: constants, requires, wp_mail_from fallback,
 │                               rewrite rules flushed when a slug changes
-├── languages/                ← translation files, created with the first language (docs/i18n.md)
+├── languages/                ← translation files, Bulgarian (docs/i18n.md)
+├── includes/class-language-command.php ← `wp urbanfox setup-languages` (docs/i18n.md)
 ├── includes/class-blocks.php ← registers the blocks from build/blocks and the block category
 └── blocks/                   ← slider, slider-slide, link-box → build/blocks
 
@@ -67,6 +68,6 @@ merge-low-risk.sh                     ← the only way an agent merges, low-risk
 gh-rest.sh                            ← GitHub calls through REST only (works in cloud sessions)
 setup-labels.sh                       ← creates the issue labels
 cleanup-merged.sh                     ← removes merged worktrees and their previews, once a day
-preview.sh, preview/                  ← shows a worktree's branch in the browser
+preview.sh                            ← shows a worktree's branch in the browser
 *.sh                                  ← other local scripts (contributing/local-dev.md)
 ```

@@ -83,7 +83,12 @@ wp core update
 wp core update-db
 wp rewrite structure '/%postname%/'
 wp theme activate urbanfox-theme
-wp plugin activate --all
+# TranslatePress on its own and last: it redirects to its welcome screen when
+# activated, which ends WP-CLI without an error, before the plugins after it.
+# Without loading the others: their welcome redirects end WP-CLI the same way.
+wp plugin activate --all --exclude=translatepress-multilingual
+wp plugin activate translatepress-multilingual --skip-plugins
+wp urbanfox setup-languages
 echo "WordPress $(wp core version), with:"
 # Without loading them: a plugin's welcome redirect after activation ends WP-CLI.
 wp plugin list --status=active --fields=name,version --skip-plugins --skip-themes

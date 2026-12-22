@@ -55,7 +55,7 @@ composer require wpackagist-plugin/<slug>
 ./wp.sh plugin activate <slug>
 ```
 
-Commit `composer.json` and `composer.lock`. Activate the plugin on staging and production in wp-admin after the deploy: activation is stored in the database.
+Commit `composer.json` and `composer.lock`. Activate the plugin on staging and production in wp-admin after the deploy: activation is stored in the database. On a new site, also set the languages ([i18n.md](i18n.md#languages)).
 
 ## Email
 

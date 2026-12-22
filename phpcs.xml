@@ -42,7 +42,6 @@
     <file>wp-content/themes/urbanfox-theme</file>
     <file>wp-content/plugins/urbanfox-core</file>
     <file>tests</file>
-    <file>preview</file>
 
     <arg value="sp"/>
     <arg name="colors"/>

@@ -23,7 +23,7 @@ The work in priority order, each line one GitHub issue (or a group of issues whe
 **Priority 1: foundations, nothing blocks them**
 
 1. Small fixes already filed: favicon in wp-admin (#18), fallback theme (#17), logo script into the repo (#22), then the orange favicon (#21, after #22).
-2. Replace Polylang with TranslatePress: Bulgarian default, English at `/en/` (#24).
+2. Done (#24): TranslatePress, Bulgarian default, English at `/en/`.
 3. Clean out the template: remove or rewrite the demo patterns and unused block styles. Separate issue: transliterate Cyrillic titles into Latin addresses automatically in `urbanfox-core` (see “Addresses” under the pages).
 4. WooCommerce catalogue and quote orders (#23). Its first PR writes `docs/plans/rental-orders-plan.md` and splits it into issues, in this order: install and set up (euro, no payment, guest checkout, quote list and request pages); categories and an example catalogue; packages; checkout fields for the dates and guest count; extra services as fees with a settings page; the deposit (a fixed amount per order on the same settings page, €20 to start; shown as its own refundable line, not added to the price; Polina can change or remove it per order; a “deposit returned” tick on the order; paid in cash or by transfer at handover; no custom post type); order statuses; the email on every order change; WooCommerce blocks styled in the design system.
 
@@ -61,7 +61,7 @@ The technical base and the brand are done; no page content exists yet, and nothi
 | Design system | Done: orange-led palette, Sofia Sans, buttons, design doc (PR #20) |
 | Plugins | Fluent Forms and FluentSMTP installed; FluentSMTP not configured yet |
 | Pages and content | Not started. The theme still holds the template’s demo patterns, in Danish and English |
-| Languages | TranslatePress (free) replaces Polylang (decision 0019, issue #24); languages not set yet |
+| Languages | Done: TranslatePress (free), Bulgarian and English at `/en/` (#24, [i18n.md](../i18n.md)). Pages are translated as they are made |
 | Hosting and domain | Decided: urbanfox.bg (name checks clean) on Polina’s own Nordicway account. Not bought yet (#46). A test site runs on Petya’s account. The deploy works and is started by hand; the automatic one is switched off |
 
 Open issues that are small and ready: favicon in wp-admin (#18), orange favicon (#21), logo script into the repo (#22), fallback theme (#17).
@@ -163,7 +163,7 @@ Not at launch: a blog (only once someone writes regularly) and customer accounts
 The build turns the site map into templates and patterns that Polina can fill in the editor without touching layout. Each step is one GitHub issue and one small PR, built on the design system. This section says what each step holds; the order of work is the “Build order” at the top.
 
 1. **Clean out the template.** Remove or rewrite the demo patterns (Danish and English copy, “Opret en begivenhed”), and the block styles the site won’t use. The editor then offers only Urban Fox parts.
-2. **Languages.** Set Bulgarian (`bg_BG`) as the default, with no URL prefix, and English through TranslatePress (free, replacing Polylang) at `/en/`. Every theme and plugin string goes through a translation function, with a Bulgarian `.po` file.
+2. **Languages.** Set Bulgarian (`bg_BG`) as the default, with no URL prefix, and English through TranslatePress (free) at `/en/`. Every theme and plugin string goes through a translation function, with a Bulgarian `.po` file.
 3. **Header and footer.** Navigation (desktop and phone menu), the fox head and the name, a footer with contact details, social links and legal links.
 4. **Page templates.** Home, a service page, a plain text page (for legal pages), contact, and blog post and archive if there is a blog.
 5. **Patterns** for the sections pages are built from: hero with a call to action, service cards, prices, about with a photo, gallery, testimonials, call-to-action band (purple or teal, per the design doc), FAQ, contact block with a map.

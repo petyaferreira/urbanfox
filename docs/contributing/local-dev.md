@@ -63,7 +63,7 @@ Whoever creates a worktree or a preview container removes it. Nobody else knows 
 ./preview.sh stop <issue>         # removes it, with its /var/www/html volume
 ```
 
-Build the theme and plugin in the worktree first: the preview serves the worktree's own files. It uses the main stack's image, its `WORDPRESS_*` settings and the **main database**, so anything it writes changes the main site too. Polylang caches the menu's home link and the language switcher's links in that database with the main site's address; the script mounts `preview/mu-plugin.php`, which swaps in the preview's address on read and the main one on save.
+Build the theme and plugin in the worktree first: the preview serves the worktree's own files. It uses the main stack's image, its `WORDPRESS_*` settings and the **main database**, so anything it writes changes the main site too.
 
 Remove the preview as soon as the check is done. Do not write the `docker run` by hand: the daily cleanup finds previews by the `urbanfox-preview-` name.
 
