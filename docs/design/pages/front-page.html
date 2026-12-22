@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="bg">
+  <!-- Design only, not used by the site. See index.md. -->
+  <head>
+    <meta charset="utf-8" />
+    <title>Urban Fox: начална страница</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      @font-face {
+        font-family: 'Sofia Sans';
+        font-weight: 1 1000;
+        font-display: swap;
+        src: url(../../../wp-content/themes/urbanfox-theme/assets/fonts/SofiaSans-cyrillic.woff2)
+          format('woff2');
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: 'Sofia Sans';
+        font-weight: 1 1000;
+        font-display: swap;
+        src: url(../../../wp-content/themes/urbanfox-theme/assets/fonts/SofiaSans-latin.woff2)
+          format('woff2');
+        unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2190-2193;
+      }
+      body {
+        margin: 0;
+      }
+      a {
+        color: #9c4c17;
+      }
+      a:hover {
+        color: #111111;
+      }
+      .btn:hover,
+      .btn:focus-visible {
+        background: #111111 !important;
+        color: #ffffff !important;
+      }
+      .dark a,
+      .dark a:hover {
+        color: #ffffff;
+      }
+      .card:hover h3 {
+        text-decoration: underline;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #733983;
+        outline-offset: 3px;
+      }
+      .dark a:focus-visible {
+        outline-color: #ffffff;
+      }
+      .menu,
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 860px) {
+        .nav {
+          display: none !important;
+        }
+        .menu:not([hidden]) {
+          display: flex !important;
+        }
+        .plates {
+          height: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      lang="bg"
+      style="
+        background: #faf7f2;
+        color: #111111;
+        font-family: 'Sofia Sans', sans-serif;
+        font-size: 18px;
+        line-height: 1.55;
+        overflow-x: hidden;
+      "
+    >
+      <header
+        style="
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 14px 24px;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px 10px;
+        "
+      >
+        <a
+          href="#top"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #111111;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 22px;
+            white-space: nowrap;
+          "
+          ><img
+            src="../../../wp-content/themes/urbanfox-theme/assets/img/site-mark-head.svg"
+            alt=""
+            style="width: 40px; height: 49px"
+          />Urban Fox</a
+        >
+        <nav
+          class="nav"
+          aria-label="Основно меню"
+          style="display: flex; gap: 28px; font-weight: 600"
+        >
+          <a
+            href="#komplekti"
+            style="color: #111111; text-decoration: none; padding: 10px 0"
+            >Комплекти</a
+          >
+          <a
+            href="#katalog"
+            style="color: #111111; text-decoration: none; padding: 10px 0"
+            >Каталог</a
+          >
+          <a
+            href="#kak"
+            style="color: #111111; text-decoration: none; padding: 10px 0"
+            >Как работи</a
+          >
+          <a
+            href="#uslugi"
+            style="color: #111111; text-decoration: none; padding: 10px 0"
+            >Услуги</a
+          >
+          <a
+            href="#vaprosi"
+            style="color: #111111; text-decoration: none; padding: 10px 0"
+            >Въпроси</a
+          >
+          <a
+            href="#top"
+            lang="en"
+            aria-label="English"
+            style="color: #111111; padding: 10px 0"
+            >EN</a
+          >
+        </nav>
+        <div style="display: flex; gap: 6px">
+          <a
+            href="#zapitvane"
+            style="
+              display: inline-flex;
+              gap: 0.25em;
+              align-items: center;
+              min-height: 44px;
+              box-sizing: border-box;
+              padding: 0 13px;
+              border: 2px solid #111111;
+              border-radius: 999px;
+              color: #111111;
+              text-decoration: none;
+              font-weight: 700;
+              font-size: 16px;
+              white-space: nowrap;
+            "
+            >Списък: <span id="count">0</span></a
+          >
+          <button
+            class="menu"
+            type="button"
+            id="menu-button"
+            aria-expanded="false"
+            style="
+              display: inline-flex;
+              align-items: center;
+              min-height: 44px;
+              padding: 0 12px;
+              border: 0;
+              border-radius: 999px;
+              background: #efe9e0;
+              color: #111111;
+              font: inherit;
+              font-weight: 700;
+              font-size: 16px;
+            "
+          >
+            Меню
+          </button>
+        </div>
+
+        <nav
+          id="phone-menu"
+          class="menu"
+          hidden
+          aria-label="Меню за телефон"
+          style="
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            font-weight: 700;
+            font-size: 20px;
+          "
+        >
+          <a href="#komplekti" style="color: #111111; padding: 10px 0"
+            >Комплекти</a
+          >
+          <a href="#katalog" style="color: #111111; padding: 10px 0">Каталог</a>
+          <a href="#kak" style="color: #111111; padding: 10px 0">Как работи</a>
+          <a href="#uslugi" style="color: #111111; padding: 10px 0">Услуги</a>
+          <a href="#vaprosi" style="color: #111111; padding: 10px 0">Въпроси</a>
+          <a href="#top" lang="en" style="color: #111111; padding: 10px 0"
+            >English</a
+          >
+        </nav>
+      </header>
+
+      <main id="top">
+        <section
+          style="
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(20px, 3vw, 40px) 24px clamp(44px, 7vw, 96px);
+            display: grid;
+            grid-template-columns: repeat(
+              auto-fit,
+              minmax(min(100%, 440px), 1fr)
+            );
+            gap: clamp(32px, 5vw, 64px);
+            align-items: center;
+          "
+        >
+          <div>
+            <h1
+              style="
+                margin: 0;
+                font-size: clamp(36px, 4.7vw, 60px);
+                line-height: 1.08;
+                font-weight: 800;
+                letter-spacing: -0.015em;
+              "
+            >
+              Всичко за партито под наем, без пластмасата
+            </h1>
+            <p
+              style="
+                margin: 24px 0 0;
+                font-size: 21px;
+                line-height: 1.5;
+                max-width: 32em;
+              "
+            >
+              Истински чаши, чинии и прибори, маси, столове и шатри за събития в
+              София. Избирате, пращате запитване, а ние потвърждаваме датата и
+              цената.
+            </p>
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 16px 24px;
+                margin-top: 32px;
+              "
+            >
+              <a
+                class="btn"
+                href="#komplekti"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  min-height: 56px;
+                  padding: 0 30px;
+                  border-radius: 999px;
+                  background: #d87c34;
+                  color: #111111;
+                  text-decoration: none;
+                  font-weight: 700;
+                  font-size: 20px;
+                "
+                >Изберете комплект</a
+              >
+              <a
+                href="#katalog"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  min-height: 44px;
+                  font-weight: 700;
+                "
+                >Разгледайте каталога</a
+              >
+            </div>
+            <p style="margin: 24px 0 0; color: #5f5f5f; font-size: 17px">
+              Запитването е безплатно и не плащате нищо онлайн.
+            </p>
+          </div>
+          <div
+            style="
+              position: relative;
+              width: 100%;
+              aspect-ratio: 640 / 580;
+              background: #f8e9dc;
+              border-radius: 24px;
+              overflow: hidden;
+            "
+          >
+            <svg
+              viewBox="0 0 640 580"
+              role="img"
+              aria-label="Лисицата на Urban Fox до подредена маса под цветна шатра"
+              style="position: absolute; inset: 0; width: 100%; height: 100%"
+            >
+              <rect x="0" y="500" width="640" height="80" fill="#54ACB7"></rect>
+              <g stroke="#111111" stroke-width="6" stroke-linejoin="round">
+                <path d="M74 220V506M566 220V506" stroke-width="10"></path>
+                <path d="M320 70V26L372 42L320 58Z" fill="#733983"></path>
+                <path d="M320 70L44 220H182Z" fill="#D87C34"></path>
+                <path d="M320 70L182 220H320Z" fill="#FFFFFF"></path>
+                <path d="M320 70L320 220H458Z" fill="#733983"></path>
+                <path d="M320 70L458 220H596Z" fill="#D87C34"></path>
+                <path d="M44 220H136L90 254Z" fill="#FFFFFF"></path>
+                <path d="M136 220H228L182 254Z" fill="#54ACB7"></path>
+                <path d="M228 220H320L274 254Z" fill="#D87C34"></path>
+                <path d="M320 220H412L366 254Z" fill="#FFFFFF"></path>
+                <path d="M412 220H504L458 254Z" fill="#54ACB7"></path>
+                <path d="M504 220H596L550 254Z" fill="#733983"></path>
+                <path d="M270 394H546V506H270Z" fill="#FFFFFF"></path>
+                <path
+                  d="M270 394L316 444L362 394L408 444L454 394L500 444L546 394Z"
+                  fill="#D87C34"
+                ></path>
+                <path d="M256 394H560" stroke-width="12"></path>
+                <path
+                  d="M300 316H336L330 348Q318 360 306 348ZM318 356V388M304 388H332"
+                  fill="#733983"
+                ></path>
+                <path
+                  d="M352 316H388L382 348Q370 360 358 348ZM370 356V388M356 388H384"
+                  fill="#54ACB7"
+                ></path>
+                <path
+                  d="M412 388L404 376H484L476 388ZM412 376L404 364H484L476 376ZM412 364L404 352H484L476 364Z"
+                  fill="#FFFFFF"
+                ></path>
+                <path d="M502 338H532L527 388H507Z" fill="#D87C34"></path>
+              </g>
+            </svg>
+            <img
+              src="../../../wp-content/themes/urbanfox-theme/assets/img/site-mark.svg"
+              alt=""
+              style="
+                position: absolute;
+                left: 15%;
+                top: 53.5%;
+                width: 24%;
+                height: auto;
+              "
+            />
+          </div>
+        </section>
+
+        <section id="komplekti" style="background: #efe9e0">
+          <div
+            style="
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: clamp(44px, 7vw, 96px) 24px;
+            "
+          >
+            <h2
+              style="
+                margin: 0;
+                font-size: clamp(32px, 4vw, 48px);
+                line-height: 1.1;
+                font-weight: 800;
+                letter-spacing: -0.01em;
+              "
+            >
+              Колко гости чакате?
+            </h2>
+            <p style="margin: 14px 0 0; max-width: 38em">
+              Комплектът има всичко нужно за толкова хора, на една цена за
+              цялото събитие. После можете да добавите или махнете каквото
+              искате.
+            </p>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(
+                  auto-fit,
+                  minmax(min(100%, 290px), 1fr)
+                );
+                gap: 24px;
+                margin-top: 36px;
+              "
+            >
+              <article
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  background: #ffffff;
+                  border-radius: 16px;
+                  padding: 28px;
+                "
+              >
+                <div
+                  class="plates"
+                  style="height: 200px; display: flex; align-items: flex-end"
+                >
+                  <svg
+                    width="200"
+                    height="40"
+                    aria-hidden="true"
+                    style="display: block"
+                  >
+                    <defs>
+                      <pattern
+                        id="p20"
+                        width="20"
+                        height="20"
+                        patternUnits="userSpaceOnUse"
+                      >
+                        <circle cx="10" cy="10" r="8" fill="#D87C34"></circle>
+                        <circle cx="10" cy="10" r="4.5" fill="#F8E9DC"></circle>
+                      </pattern>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="200"
+                      height="40"
+                      fill="url(#p20)"
+                    ></rect>
+                  </svg>
+                </div>
+                <h3
+                  style="
+                    margin: 20px 0 0;
+                    font-size: 32px;
+                    line-height: 1.15;
+                    font-weight: 800;
+                  "
+                >
+                  Парти за 20
+                </h3>
+                <ul style="margin: 14px 0 24px; padding: 0 0 0 20px">
+                  <li>20 чинии</li>
+                  <li>40 чаши за вода и вино</li>
+                  <li>20 комплекта прибори</li>
+                </ul>
+                <div
+                  style="
+                    margin-top: auto;
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 14px;
+                  "
+                >
+                  <p style="margin: 0; line-height: 1.2">
+                    <strong style="font-size: 32px; font-weight: 800"
+                      >€45</strong
+                    ><br /><span style="font-size: 16px; color: #5f5f5f"
+                      >примерна цена</span
+                    >
+                  </p>
+                  <button
+                    class="btn"
+                    type="button"
+                    data-pack="20"
+                    aria-pressed="false"
+                    aria-label="Добавете комплекта за 20 гости"
+                    style="
+                      min-height: 48px;
+                      padding: 0 22px;
+                      border: 0;
+                      border-radius: 999px;
+                      background: #d87c34;
+                      color: #111;
+                      font: inherit;
+                      font-weight: 700;
+                      cursor: pointer;
+                    "
+                  >
+                    Добавете
+                  </button>
+                </div>
+              </article>
+              <article
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  background: #ffffff;
+                  border-radius: 16px;
+                  padding: 28px;
+                "
+              >
+                <div
+                  class="plates"
+                  style="height: 200px; display: flex; align-items: flex-end"
+                >
+                  <svg
+                    width="200"
+                    height="100"
+                    aria-hidden="true"
+                    style="display: block"
+                  >
+                    <defs>
+                      <pattern
+                        id="p50"
+                        width="20"
+                        height="20"
+                        patternUnits="userSpaceOnUse"
+                      >
+                        <circle cx="10" cy="10" r="8" fill="#D87C34"></circle>
+                        <circle cx="10" cy="10" r="4.5" fill="#F8E9DC"></circle>
+                      </pattern>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="200"
+                      height="100"
+                      fill="url(#p50)"
+                    ></rect>
+                  </svg>
+                </div>
+                <h3
+                  style="
+                    margin: 20px 0 0;
+                    font-size: 32px;
+                    line-height: 1.15;
+                    font-weight: 800;
+                  "
+                >
+                  Парти за 50
+                </h3>
+                <ul style="margin: 14px 0 24px; padding: 0 0 0 20px">
+                  <li>50 чинии</li>
+                  <li>100 чаши за вода и вино</li>
+                  <li>50 комплекта прибори</li>
+                  <li>7 маси и 50 стола</li>
+                </ul>
+                <div
+                  style="
+                    margin-top: auto;
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 14px;
+                  "
+                >
+                  <p style="margin: 0; line-height: 1.2">
+                    <strong style="font-size: 32px; font-weight: 800"
+                      >€160</strong
+                    ><br /><span style="font-size: 16px; color: #5f5f5f"
+                      >примерна цена</span
+                    >
+                  </p>
+                  <button
+                    class="btn"
+                    type="button"
+                    data-pack="50"
+                    aria-pressed="false"
+                    aria-label="Добавете комплекта за 50 гости"
+                    style="
+                      min-height: 48px;
+                      padding: 0 22px;
+                      border: 0;
+                      border-radius: 999px;
+                      background: #d87c34;
+                      color: #111;
+                      font: inherit;
+                      font-weight: 700;
+                      cursor: pointer;
+                    "
+                  >
+                    Добавете
+                  </button>
+                </div>
+              </article>
+              <article
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  background: #ffffff;
+                  border-radius: 16px;
+                  padding: 28px;
+                "
+              >
+                <div
+                  class="plates"
+                  style="height: 200px; display: flex; align-items: flex-end"
+                >
+                  <svg
+                    width="200"
+                    height="200"
+                    aria-hidden="true"
+                    style="display: block"
+                  >
+                    <defs>
+                      <pattern
+                        id="p100"
+                        width="20"
+                        height="20"
+                        patternUnits="userSpaceOnUse"
+                      >
+                        <circle cx="10" cy="10" r="8" fill="#D87C34"></circle>
+                        <circle cx="10" cy="10" r="4.5" fill="#F8E9DC"></circle>
+                      </pattern>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="200"
+                      height="200"
+                      fill="url(#p100)"
+                    ></rect>
+                  </svg>
+                </div>
+                <h3
+                  style="
+                    margin: 20px 0 0;
+                    font-size: 32px;
+                    line-height: 1.15;
+                    font-weight: 800;
+                  "
+                >
+                  Парти за 100
+                </h3>
+                <ul style="margin: 14px 0 24px; padding: 0 0 0 20px">
+                  <li>100 чинии</li>
+                  <li>200 чаши за вода и вино</li>
+                  <li>100 комплекта прибори</li>
+                  <li>13 маси и 100 стола</li>
+                  <li>2 шатри</li>
+                </ul>
+                <div
+                  style="
+                    margin-top: auto;
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 14px;
+                  "
+                >
+                  <p style="margin: 0; line-height: 1.2">
+                    <strong style="font-size: 32px; font-weight: 800"
+                      >€390</strong
+                    ><br /><span style="font-size: 16px; color: #5f5f5f"
+                      >примерна цена</span
+                    >
+                  </p>
+                  <button
+                    class="btn"
+                    type="button"
+                    data-pack="100"
+                    aria-pressed="false"
+                    aria-label="Добавете комплекта за 100 гости"
+                    style="
+                      min-height: 48px;
+                      padding: 0 22px;
+                      border: 0;
+                      border-radius: 999px;
+                      background: #d87c34;
+                      color: #111;
+                      font: inherit;
+                      font-weight: 700;
+                      cursor: pointer;
+                    "
+                  >
+                    Добавете
+                  </button>
+                </div>
+              </article>
+            </div>
+            <p aria-live="polite" style="margin: 28px 0 0; font-size: 20px">
+              <span id="list-text">Друг брой гости?</span>
+              <a id="list-link" href="#katalog" style="font-weight: 700"
+                >Съберете си сами от каталога</a
+              >
+            </p>
+          </div>
+        </section>
+
+        <section
+          id="katalog"
+          style="
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(44px, 7vw, 96px) 24px;
+          "
+        >
+          <h2
+            style="
+              margin: 0;
+              font-size: clamp(32px, 4vw, 48px);
+              line-height: 1.1;
+              font-weight: 800;
+              letter-spacing: -0.01em;
+            "
+          >
+            Или си съберете сами
+          </h2>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 290px), 1fr)
+              );
+              gap: 32px 24px;
+              margin-top: 36px;
+            "
+          >
+            <a
+              class="card"
+              href="#katalog"
+              style="color: #111111; text-decoration: none"
+            >
+              <svg
+                viewBox="0 0 360 240"
+                aria-hidden="true"
+                style="
+                  display: block;
+                  width: 100%;
+                  background: #f8e9dc;
+                  border-radius: 16px;
+                "
+              >
+                <g stroke="#111111" stroke-width="6" stroke-linejoin="round">
+                  <circle cx="130" cy="124" r="74" fill="#FFFFFF"></circle>
+                  <circle cx="130" cy="124" r="46" fill="#D87C34"></circle>
+                  <path
+                    d="M234 54H306L296 116Q270 142 244 116ZM270 130V194M240 196H300"
+                    fill="#733983"
+                  ></path>
+                  <path d="M30 54V196M20 54V88H40V54" fill="none"></path>
+                </g>
+              </svg>
+              <h3
+                style="
+                  margin: 18px 0 0;
+                  font-size: 28px;
+                  line-height: 1.15;
+                  font-weight: 800;
+                "
+              >
+                Съдове
+              </h3>
+              <p style="margin: 6px 0 0">
+                Чаши, чинии и прибори, които се мият, а не се хвърлят.
+              </p></a
+            >
+            <a
+              class="card"
+              href="#katalog"
+              style="color: #111111; text-decoration: none"
+            >
+              <svg
+                viewBox="0 0 360 240"
+                aria-hidden="true"
+                style="
+                  display: block;
+                  width: 100%;
+                  background: #f1eaf4;
+                  border-radius: 16px;
+                "
+              >
+                <g stroke="#111111" stroke-width="6" stroke-linejoin="round">
+                  <path
+                    d="M42 72H60V200M60 140H108V200"
+                    fill="none"
+                    stroke-width="10"
+                  ></path>
+                  <path
+                    d="M318 72H300V200M300 140H252V200"
+                    fill="none"
+                    stroke-width="10"
+                  ></path>
+                  <path
+                    d="M126 116L112 200M234 116L248 200"
+                    stroke-width="10"
+                  ></path>
+                  <path d="M92 92H268V116H92Z" fill="#733983"></path>
+                  <path
+                    d="M60 130H112V146H60ZM248 130H300V146H248Z"
+                    fill="#D87C34"
+                  ></path>
+                </g>
+              </svg>
+              <h3
+                style="
+                  margin: 18px 0 0;
+                  font-size: 28px;
+                  line-height: 1.15;
+                  font-weight: 800;
+                "
+              >
+                Маси и столове
+              </h3>
+              <p style="margin: 6px 0 0">
+                За двора, терасата или залата, колкото места ви трябват.
+              </p></a
+            >
+            <a
+              class="card"
+              href="#katalog"
+              style="color: #111111; text-decoration: none"
+            >
+              <svg
+                viewBox="0 0 360 240"
+                aria-hidden="true"
+                style="
+                  display: block;
+                  width: 100%;
+                  background: #e3f0f1;
+                  border-radius: 16px;
+                "
+              >
+                <g stroke="#111111" stroke-width="6" stroke-linejoin="round">
+                  <path d="M72 112V204M288 112V204" stroke-width="10"></path>
+                  <path d="M180 36L52 112H137Z" fill="#54ACB7"></path>
+                  <path d="M180 36L137 112H223Z" fill="#FFFFFF"></path>
+                  <path d="M180 36L223 112H308Z" fill="#54ACB7"></path>
+                  <path
+                    d="M52 112H116L84 136ZM180 112H244L212 136Z"
+                    fill="#FFFFFF"
+                  ></path>
+                  <path
+                    d="M116 112H180L148 136ZM244 112H308L276 136Z"
+                    fill="#54ACB7"
+                  ></path>
+                </g>
+              </svg>
+              <h3
+                style="
+                  margin: 18px 0 0;
+                  font-size: 28px;
+                  line-height: 1.15;
+                  font-weight: 800;
+                "
+              >
+                Шатри
+              </h3>
+              <p style="margin: 6px 0 0">
+                Сянка през лятото и покрив, ако завали.
+              </p></a
+            >
+          </div>
+        </section>
+
+        <section id="kak" style="background: #f1eaf4">
+          <div
+            style="
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: clamp(44px, 7vw, 96px) 24px;
+            "
+          >
+            <h2
+              style="
+                margin: 0;
+                font-size: clamp(32px, 4vw, 48px);
+                line-height: 1.1;
+                font-weight: 800;
+                letter-spacing: -0.01em;
+              "
+            >
+              От списъка до партито
+            </h2>
+            <ol
+              style="
+                list-style: none;
+                margin: 36px 0 0;
+                padding: 0;
+                display: grid;
+                grid-template-columns: repeat(
+                  auto-fit,
+                  minmax(min(100%, 230px), 1fr)
+                );
+                gap: 32px;
+              "
+            >
+              <li>
+                <span
+                  aria-hidden="true"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 52px;
+                    height: 52px;
+                    border-radius: 50%;
+                    background: #733983;
+                    color: #ffffff;
+                    font-weight: 800;
+                    font-size: 24px;
+                  "
+                  >1</span
+                >
+                <h3
+                  style="
+                    margin: 16px 0 0;
+                    font-size: 24px;
+                    line-height: 1.2;
+                    font-weight: 800;
+                  "
+                >
+                  Избирате
+                </h3>
+                <p style="margin: 6px 0 0">
+                  Добавяте комплект или отделни неща в списъка си.
+                </p>
+              </li>
+              <li>
+                <span
+                  aria-hidden="true"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 52px;
+                    height: 52px;
+                    border-radius: 50%;
+                    background: #733983;
+                    color: #ffffff;
+                    font-weight: 800;
+                    font-size: 24px;
+                  "
+                  >2</span
+                >
+                <h3
+                  style="
+                    margin: 16px 0 0;
+                    font-size: 24px;
+                    line-height: 1.2;
+                    font-weight: 800;
+                  "
+                >
+                  Пращате запитване
+                </h3>
+                <p style="margin: 6px 0 0">
+                  Пишете датата и телефона си. Без регистрация и без плащане.
+                </p>
+              </li>
+              <li>
+                <span
+                  aria-hidden="true"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 52px;
+                    height: 52px;
+                    border-radius: 50%;
+                    background: #733983;
+                    color: #ffffff;
+                    font-weight: 800;
+                    font-size: 24px;
+                  "
+                  >3</span
+                >
+                <h3
+                  style="
+                    margin: 16px 0 0;
+                    font-size: 24px;
+                    line-height: 1.2;
+                    font-weight: 800;
+                  "
+                >
+                  Полина потвърждава
+                </h3>
+                <p style="margin: 6px 0 0">
+                  Уточнявате заедно дните, цената и дали искате доставка.
+                </p>
+              </li>
+              <li>
+                <span
+                  aria-hidden="true"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 52px;
+                    height: 52px;
+                    border-radius: 50%;
+                    background: #733983;
+                    color: #ffffff;
+                    font-weight: 800;
+                    font-size: 24px;
+                  "
+                  >4</span
+                >
+                <h3
+                  style="
+                    margin: 16px 0 0;
+                    font-size: 24px;
+                    line-height: 1.2;
+                    font-weight: 800;
+                  "
+                >
+                  Празнувате и връщате
+                </h3>
+                <p style="margin: 6px 0 0">
+                  Връщате нещата след партито и получавате депозита си обратно.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section
+          id="uslugi"
+          style="
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(44px, 7vw, 96px) 24px;
+            display: grid;
+            grid-template-columns: repeat(
+              auto-fit,
+              minmax(min(100%, 400px), 1fr)
+            );
+            gap: 36px 64px;
+          "
+        >
+          <div>
+            <h2
+              style="
+                margin: 0;
+                font-size: clamp(32px, 4vw, 48px);
+                line-height: 1.1;
+                font-weight: 800;
+                letter-spacing: -0.01em;
+                text-wrap: balance;
+              "
+            >
+              Сами е безплатно. С нас е по-лесно.
+            </h2>
+            <p style="margin: 18px 0 0; max-width: 30em">
+              Плащате само за помощта, която искате. Избирате я, когато пращате
+              запитването.
+            </p>
+          </div>
+          <div>
+            <div style="padding: 0 0 22px; border-bottom: 1px solid #d1d1d1">
+              <h3
+                style="
+                  margin: 0;
+                  font-size: 24px;
+                  line-height: 1.3;
+                  font-weight: 800;
+                "
+              >
+                Доставка и прибиране в София, €[цена]
+              </h3>
+              <p style="margin: 4px 0 0">
+                Или взимате и връщате сами, безплатно.
+              </p>
+            </div>
+            <div style="padding: 22px 0; border-bottom: 1px solid #d1d1d1">
+              <h3
+                style="
+                  margin: 0;
+                  font-size: 24px;
+                  line-height: 1.3;
+                  font-weight: 800;
+                "
+              >
+                Подреждане на място, €[цена]
+              </h3>
+              <p style="margin: 4px 0 0">Или подреждате сами, безплатно.</p>
+            </div>
+            <div style="padding: 22px 0 0">
+              <h3
+                style="
+                  margin: 0;
+                  font-size: 24px;
+                  line-height: 1.3;
+                  font-weight: 800;
+                "
+              >
+                Миене на съдовете, €[цена]
+              </h3>
+              <p style="margin: 4px 0 0">Или ги връщате измити, безплатно.</p>
+            </div>
+          </div>
+        </section>
+
+        <section style="background: #e3f0f1">
+          <div
+            style="
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: clamp(44px, 7vw, 96px) 24px;
+              display: grid;
+              grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 400px), 1fr)
+              );
+              gap: 36px 64px;
+              align-items: center;
+            "
+          >
+            <div
+              style="
+                width: 100%;
+                aspect-ratio: 4 / 3;
+                background: #ffffff;
+                border-radius: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #1f6f79;
+                font-weight: 700;
+              "
+            >
+              Снимка на Полина или от събитие
+            </div>
+            <div>
+              <h2
+                style="
+                  margin: 0;
+                  font-size: clamp(32px, 4vw, 48px);
+                  line-height: 1.1;
+                  font-weight: 800;
+                  letter-spacing: -0.01em;
+                  text-wrap: balance;
+                "
+              >
+                След партито няма чували с пластмаса
+              </h2>
+              <p style="margin: 18px 0 0">
+                Аз съм Полина. Направих Urban Fox, защото след всеки празник
+                изхвърляме чаши и чинии, използвани само веднъж. Нашите отиват
+                на следващото парти.
+              </p>
+              <p style="margin: 14px 0 0">
+                А и виното е по-хубаво в истинска чаша.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="vaprosi"
+          style="
+            max-width: 848px;
+            margin: 0 auto;
+            padding: clamp(44px, 7vw, 96px) 24px;
+            box-sizing: border-box;
+          "
+        >
+          <h2
+            style="
+              margin: 0 0 24px;
+              font-size: clamp(32px, 4vw, 48px);
+              line-height: 1.1;
+              font-weight: 800;
+              letter-spacing: -0.01em;
+            "
+          >
+            Преди да попитате
+          </h2>
+          <details
+            open
+            style="border-bottom: 1px solid #d1d1d1; padding: 8px 0"
+          >
+            <summary
+              style="
+                cursor: pointer;
+                padding: 12px 0;
+                font-size: 20px;
+                font-weight: 700;
+              "
+            >
+              Кога плащам?
+            </summary>
+            <p style="margin: 0 0 16px">
+              Не онлайн. Първо потвърждаваме, че нещата са свободни за вашата
+              дата, и уточняваме крайната цена с вас.
+            </p>
+          </details>
+          <details style="border-bottom: 1px solid #d1d1d1; padding: 8px 0">
+            <summary
+              style="
+                cursor: pointer;
+                padding: 12px 0;
+                font-size: 20px;
+                font-weight: 700;
+              "
+            >
+              Има ли депозит?
+            </summary>
+            <p style="margin: 0 0 16px">
+              Да, €20 на поръчка. Давате го, когато получите нещата, и си го
+              получавате обратно, след като ги върнете.
+            </p>
+          </details>
+          <details style="border-bottom: 1px solid #d1d1d1; padding: 8px 0">
+            <summary
+              style="
+                cursor: pointer;
+                padding: 12px 0;
+                font-size: 20px;
+                font-weight: 700;
+              "
+            >
+              Какво става, ако счупя чаша?
+            </summary>
+            <p style="margin: 0 0 16px">
+              [Условията на Полина за счупено и изгубено]
+            </p>
+          </details>
+          <details style="border-bottom: 1px solid #d1d1d1; padding: 8px 0">
+            <summary
+              style="
+                cursor: pointer;
+                padding: 12px 0;
+                font-size: 20px;
+                font-weight: 700;
+              "
+            >
+              Трябва ли да мия съдовете?
+            </summary>
+            <p style="margin: 0 0 16px">
+              Както ви е удобно. Ако ги върнете измити, не плащате нищо
+              допълнително. Ако не ви се мие, добавете миене към запитването.
+            </p>
+          </details>
+          <details style="border-bottom: 1px solid #d1d1d1; padding: 8px 0">
+            <summary
+              style="
+                cursor: pointer;
+                padding: 12px 0;
+                font-size: 20px;
+                font-weight: 700;
+              "
+            >
+              Мога ли да променя списъка, след като го изпратя?
+            </summary>
+            <p style="margin: 0 0 16px">
+              Да. Кажете на Полина какво да добави или махне и ще получите новия
+              вариант по имейл.
+            </p>
+          </details>
+        </section>
+
+        <section
+          id="zapitvane"
+          class="dark"
+          style="background: #733983; color: #ffffff"
+        >
+          <div
+            style="
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: clamp(44px, 7vw, 88px) 24px;
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: space-between;
+              gap: 32px;
+            "
+          >
+            <div style="flex: 1 1 440px; min-width: 0">
+              <h2
+                style="
+                  margin: 0;
+                  font-size: clamp(32px, 4.4vw, 56px);
+                  line-height: 1.1;
+                  font-weight: 800;
+                  letter-spacing: -0.01em;
+                  text-wrap: balance;
+                "
+              >
+                Имате дата?<br />Да запазим нещата за нея.
+              </h2>
+              <p style="margin: 16px 0 0; font-size: 20px">
+                Направете списък и го изпратете. Или се обадете на Полина:
+                [телефон].
+              </p>
+            </div>
+            <a
+              class="btn"
+              href="#komplekti"
+              style="
+                display: inline-flex;
+                align-items: center;
+                min-height: 56px;
+                padding: 0 30px;
+                border-radius: 999px;
+                background: #ffffff;
+                color: #111111;
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 20px;
+              "
+              >Направете списък</a
+            >
+          </div>
+        </section>
+      </main>
+
+      <footer class="dark" style="background: #111111; color: #ffffff">
+        <div
+          style="
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 56px 24px 40px;
+            display: grid;
+            grid-template-columns: repeat(
+              auto-fit,
+              minmax(min(100%, 150px), 1fr)
+            );
+            gap: 36px 24px;
+          "
+        >
+          <div>
+            <img
+              src="../../../wp-content/themes/urbanfox-theme/assets/img/site-mark.svg"
+              alt="Urban Fox"
+              style="width: 96px; height: auto"
+            />
+            <p style="margin: 14px 0 0">Парти оборудване под наем в София</p>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+            "
+          >
+            <strong style="font-size: 20px">Страници</strong
+            ><a href="#katalog" style="padding: 8px 0">Каталог</a
+            ><a href="#komplekti" style="padding: 8px 0">Комплекти</a
+            ><a href="#uslugi" style="padding: 8px 0">Услуги</a
+            ><a href="#vaprosi" style="padding: 8px 0">Въпроси</a>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+            "
+          >
+            <strong style="font-size: 20px">Контакти</strong
+            ><span style="padding: 8px 0">[телефон]</span
+            ><span style="padding: 8px 0">[имейл]</span
+            ><span style="padding: 8px 0">[адрес и часове за взимане]</span>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+            "
+          >
+            <strong style="font-size: 20px">Още</strong
+            ><a
+              href="https://www.instagram.com/urban_fox_in_action"
+              style="padding: 8px 0"
+              >Instagram</a
+            ><a href="#top" style="padding: 8px 0">Общи условия</a
+            ><a href="#top" style="padding: 8px 0">Поверителност</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const menuButton = document.getElementById('menu-button');
+      const phoneMenu = document.getElementById('phone-menu');
+      menuButton.addEventListener('click', () => {
+        phoneMenu.hidden = !phoneMenu.hidden;
+        menuButton.setAttribute('aria-expanded', String(!phoneMenu.hidden));
+      });
+      const packs = [...document.querySelectorAll('[data-pack]')];
+      packs.forEach(button =>
+        button.addEventListener('click', () => {
+          const on = button.getAttribute('aria-pressed') !== 'true';
+          button.setAttribute('aria-pressed', String(on));
+          button.setAttribute(
+            'aria-label',
+            `${on ? 'Махнете' : 'Добавете'} комплекта за ${button.dataset.pack} гости`
+          );
+          button.textContent = on ? 'В списъка' : 'Добавете';
+          button.style.background = on ? '#111111' : '#D87C34';
+          button.style.color = on ? '#FFFFFF' : '#111111';
+          const count = packs.filter(
+            b => b.getAttribute('aria-pressed') === 'true'
+          ).length;
+          const link = document.getElementById('list-link');
+          document.getElementById('count').textContent = count;
+          document.getElementById('list-text').textContent = count
+            ? `Комплекти в списъка ви: ${count}.`
+            : 'Друг брой гости?';
+          link.textContent = count
+            ? 'Изпратете запитване'
+            : 'Съберете си сами от каталога';
+          link.href = count ? '#zapitvane' : '#katalog';
+        })
+      );
+    </script>
+  </body>
+</html>

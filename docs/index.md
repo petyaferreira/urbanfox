@@ -17,7 +17,7 @@ Add a page here when the project gets a topic of its own (a data model, user rol
 |---|---|
 | [contributing/](contributing/index.md) | How we work: PRs, code standards, local dev |
 | [principles/](principles/index.md) | Rules for how we build, each with an example from this repo |
-| [design/](design/index.md) | The design system: colours, fonts, buttons, logo |
+| [design/](design/index.md) | The design system: colours, fonts, buttons, logo. Page designs |
 | [decisions/](decisions/index.md) | Decisions already taken, with the reason. Check before proposing a big change |
 | [plans/](plans/index.md) | Plans for work that needs several PRs: the site plan |
 | [business/](business/index.md) | Not about code: the plan summary for Polina |
