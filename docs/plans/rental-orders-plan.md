@@ -33,6 +33,10 @@ After step 1, the steps 2, 4 and 7 can go on side by side. The catalogue templat
 
 Four of WooCommerce's own statuses are reused instead of making six new ones, because its reports, emails and order screen already know them.
 
+## Deposit
+
+A fixed amount per order, €20 to start, that Polina sets next to the service prices. It is shown as its own refundable line and is **not** added to the price. Polina can change or remove it per order, and ticks "deposit returned". Paid in cash or by transfer at handover.
+
 ## Names that cannot change later
 
 They are stored on orders and products ([two-way doors](../principles/two-way-doors.md)). Use exactly these.
@@ -45,6 +49,8 @@ They are stored on orders and products ([two-way doors](../principles/two-way-do
 | Request form fields | `urbanfox/event-date`, `urbanfox/handover-date`, `urbanfox/return-date`, `urbanfox/guest-count`, `urbanfox/handover`, `urbanfox/setup`, `urbanfox/washing`, `urbanfox/delivery-address` |
 | Order meta | `_urbanfox_deposit`, `_urbanfox_deposit_returned` |
 | Options | `urbanfox_price_delivery`, `urbanfox_price_setup`, `urbanfox_price_washing`, `urbanfox_deposit` |
+
+**Packages have one public page, `/komplekti/`.** The `komplekti` category also gets WooCommerce's own page at `/katalog/komplekti/`; it redirects to `/komplekti/`, so there are not two pages with the same content. #31 builds the page and the redirect.
 
 ## Choices every step follows
 
