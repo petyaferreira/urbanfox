@@ -24,7 +24,7 @@ The work in priority order, each line one GitHub issue (or a group of issues whe
 
 1. Small fixes already filed: favicon in wp-admin (#18), fallback theme (#17), logo script into the repo (#22), then the orange favicon (#21, after #22).
 2. Done (#24): TranslatePress, Bulgarian default, English at `/en/`.
-3. Clean out the template: remove or rewrite the demo patterns and unused block styles. Separate issue: transliterate Cyrillic titles into Latin addresses automatically in `urbanfox-core` (see “Addresses” under the pages).
+3. Clean out the template: remove or rewrite the demo patterns and unused block styles. Done separately (#28): Cyrillic titles get Latin addresses automatically (see “Addresses” under the pages).
 4. WooCommerce catalogue and quote orders (#23). Its first PR writes `docs/plans/rental-orders-plan.md` and splits it into issues, in this order: install and set up (euro, no payment, guest checkout, quote list and request pages); categories and an example catalogue; packages; checkout fields for the dates and guest count; extra services as fees with a settings page; the deposit (a fixed amount per order on the same settings page, €20 to start; shown as its own refundable line, not added to the price; Polina can change or remove it per order; a “deposit returned” tick on the order; paid in cash or by transfer at handover; no custom post type); order statuses; the email on every order change; WooCommerce blocks styled in the design system.
 
 **Priority 2: the site itself, with example content**

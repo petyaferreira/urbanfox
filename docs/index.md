@@ -37,6 +37,7 @@ wp-content/plugins/urbanfox-core/
 ├── languages/                ← translation files, Bulgarian (docs/i18n.md)
 ├── includes/class-language-command.php ← `wp urbanfox setup-languages` (docs/i18n.md)
 ├── includes/class-blocks.php ← registers the blocks from build/blocks and the block category
+├── includes/class-latin-slugs.php ← Bulgarian titles become Latin addresses (docs/decisions/0021-latin-addresses.md)
 └── blocks/                   ← slider, slider-slide, link-box → build/blocks
 
 wp-content/themes/urbanfox-theme/
