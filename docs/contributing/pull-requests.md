@@ -11,6 +11,7 @@ Every PR starts from an issue ([tasks-and-issues.md](tasks-and-issues.md)), goes
 - Update the docs the change affects. If it replaces or removes something, search for the old names ([cleanup.md](../principles/cleanup.md)).
 - If it chose one approach over a real alternative that someone could propose again, add a [decision record](../decisions/index.md#format) in the same PR and name it in the PR description. Do not wait to be asked.
 - A new `package.json` or `composer.json` gets an entry in `.github/dependabot.yml` ([dependabot-for-dependencies.md](../principles/dependabot-for-dependencies.md)). `./validate.sh` fails without it.
+- Say in the PR description whether the change is a **two-way or a one-way door** ([what that means](../principles/two-way-doors.md)), so Petya knows where to spend her review.
 - Stage files by path (`git add <file>`), never `git add -A` or `git add .`: there may be untracked work in the checkout that is not yours.
 - Remove any preview container you started for the check ([local-dev.md → Clean up what you start](local-dev.md#clean-up-what-you-start)). Once the PR is merged, remove its worktree and local branch too.
 

@@ -1,6 +1,9 @@
 # Fail loudly at the right layer
 
-Fail where the missing fact can still be named, and say how to fix it. A quiet fallback hides what was missing, and the problem shows up later somewhere else.
+Stop where the problem is first known, with a message that names what is missing and how to fix it. A silent fallback moves the problem to a place where nobody can see the cause.
+
+- **Fix the cause, not the symptom.** A longer timeout, a retry or a default value is only a temporary step, with an issue for the real fix.
+- **A `catch` that continues logs the error** and says what the visitor or editor is missing because of it.
 
 ## Example
 

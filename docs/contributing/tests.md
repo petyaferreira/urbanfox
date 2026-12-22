@@ -31,6 +31,8 @@ A PR that changes PHP logic the stand-ins can run (parsing, mappings, building q
 
 `tests/` is a high [risk category](pull-requests.md#risk-categories) file set: that only decides who merges, it is not a reason to skip the test. If the test truly cannot be written now, file an issue ([tasks-and-issues.md](tasks-and-issues.md)).
 
+A fix for a bug the tests can reach gets one test that fails without the fix. Production code has nothing that exists only for tests: no "am I in a test" check, no function or endpoint only a test uses. If a test needs that, change how the test reaches the code.
+
 Never change an expected value just to make a failing test pass. A failing test means either the code broke (fix the code) or the expectation was wrong (change it on purpose, say why in the PR).
 
 `tests/Blocks/BlockCategoryTest.php` is a small example to copy.
