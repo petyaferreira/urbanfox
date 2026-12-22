@@ -18,8 +18,10 @@ define( 'URBANFOX_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'URBANFOX_CORE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once URBANFOX_CORE_DIR . 'includes/class-blocks.php';
+require_once URBANFOX_CORE_DIR . 'includes/class-latin-slugs.php';
 
 new Urbanfox_Blocks();
+new Urbanfox_Latin_Slugs();
 
 /**
  * Fall back to the admin address when WordPress's default From is invalid.
