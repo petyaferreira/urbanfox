@@ -9,3 +9,6 @@ wp-content/uploads/
 *.lock
 composer.lock
 package-lock.json
+
+# Written by wp i18n make-json (docs/i18n.md)
+wp-content/*/*/languages/*.json

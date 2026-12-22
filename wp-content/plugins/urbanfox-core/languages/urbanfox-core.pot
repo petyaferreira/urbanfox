@@ -1,0 +1,174 @@
+# Copyright (C) 2026 Petya Ferreira
+# This file is distributed under the same license as the Urbanfox Core plugin.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-22T10:26:44+00:00\n"
+"Project-Id-Version: Urbanfox Core 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/urbanfox-core\n"
+"X-Domain: urbanfox-core\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: urbanfox-core.php:3
+msgid "Urbanfox Core"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: urbanfox-core.php:4
+msgid "https://example.com"
+msgstr ""
+
+#. Description of the plugin
+#: urbanfox-core.php:5
+msgid "Site specific blocks and functionality."
+msgstr ""
+
+#. Author of the plugin
+#: urbanfox-core.php:7
+msgid "Petya Ferreira"
+msgstr ""
+
+#: blocks/slider/render.php:70
+#: build/blocks/slider/render.php:70
+msgid "Slider navigation"
+msgstr ""
+
+#: blocks/slider/render.php:80
+#: blocks/slider/render.php:106
+#: build/blocks/slider/render.php:80
+#: build/blocks/slider/render.php:106
+msgid "Previous slide"
+msgstr ""
+
+#: blocks/slider/render.php:90
+#: blocks/slider/render.php:118
+#: build/blocks/slider/render.php:90
+#: build/blocks/slider/render.php:118
+msgid "Next slide"
+msgstr ""
+
+#: includes/class-blocks.php:41
+msgid "Urbanfox"
+msgstr ""
+
+#: blocks/link-box/edit.js:48
+#: build/blocks/link-box/index.js:1
+msgid "Link"
+msgstr ""
+
+#: blocks/link-box/edit.js:55
+#: build/blocks/link-box/index.js:1
+msgid "Unlink"
+msgstr ""
+
+#: blocks/link-box/edit.js:87
+#: build/blocks/link-box/index.js:1
+msgid "Hover text"
+msgstr ""
+
+#: blocks/link-box/edit.js:97
+#: build/blocks/link-box/index.js:1
+msgid "Hover background"
+msgstr ""
+
+#: blocks/slider/edit.js:42
+#: build/blocks/slider/index.js:1
+msgid "Slider settings"
+msgstr ""
+
+#: blocks/slider/edit.js:46
+#: build/blocks/slider/index.js:1
+msgid "Behavior"
+msgstr ""
+
+#: blocks/slider/edit.js:50
+#: build/blocks/slider/index.js:1
+msgid "Normal slider"
+msgstr ""
+
+#: blocks/slider/edit.js:54
+#: build/blocks/slider/index.js:1
+msgid "Continuous marquee"
+msgstr ""
+
+#: blocks/slider/edit.js:58
+#: build/blocks/slider/index.js:1
+msgid "Vertical"
+msgstr ""
+
+#: blocks/slider/edit.js:62
+#: build/blocks/slider/index.js:1
+msgid "Hero with Progress Bar"
+msgstr ""
+
+#: blocks/slider/edit.js:73
+#: build/blocks/slider/index.js:1
+msgid "Progress bar color"
+msgstr ""
+
+#: blocks/slider/edit.js:89
+#: build/blocks/slider/index.js:1
+msgid "Spacing between slides (rem)"
+msgstr ""
+
+#: blocks/slider/edit.js:99
+#: build/blocks/slider/index.js:1
+msgid "Marquee speed"
+msgstr ""
+
+#: blocks/slider/edit.js:100
+#: build/blocks/slider/index.js:1
+msgid "Higher = slower scroll."
+msgstr ""
+
+#: blocks/slider/edit.js:117
+#: build/blocks/slider/index.js:1
+msgid "Slides per view (Desktop)"
+msgstr ""
+
+#: blocks/slider/edit.js:127
+#: build/blocks/slider/index.js:1
+msgid "Slides per view (Mobile)"
+msgstr ""
+
+#: blocks/link-box/block.json
+#: build/blocks/link-box/block.json
+msgctxt "block title"
+msgid "Link Box"
+msgstr ""
+
+#: blocks/link-box/block.json
+#: build/blocks/link-box/block.json
+msgctxt "block description"
+msgid "A container that turns all of its content into a single link. Don't place other links or buttons inside it."
+msgstr ""
+
+#: blocks/slider-slide/block.json
+#: build/blocks/slider-slide/block.json
+msgctxt "block title"
+msgid "Slider Slide"
+msgstr ""
+
+#: blocks/slider-slide/block.json
+#: build/blocks/slider-slide/block.json
+msgctxt "block description"
+msgid "A single slide within slider slides block."
+msgstr ""
+
+#: blocks/slider/block.json
+#: build/blocks/slider/block.json
+msgctxt "block title"
+msgid "Slider"
+msgstr ""
+
+#: blocks/slider/block.json
+#: build/blocks/slider/block.json
+msgctxt "block description"
+msgid "Slider block for displaying content in a sliding format."
+msgstr ""

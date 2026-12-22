@@ -18,5 +18,6 @@ define( 'URBANFOX_CORE_DIR', __DIR__ . '/../wp-content/plugins/urbanfox-core/' )
 
 require __DIR__ . '/wp-stubs.php';
 
+require URBANFOX_CORE_DIR . 'includes/class-language-command.php';
 require URBANFOX_CORE_DIR . 'includes/class-blocks.php';
 require URBANFOX_CORE_DIR . 'includes/class-latin-slugs.php';

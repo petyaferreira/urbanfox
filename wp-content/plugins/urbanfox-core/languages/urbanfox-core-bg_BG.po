@@ -1,0 +1,149 @@
+# Copyright (C) 2026 Petya Ferreira
+# This file is distributed under the same license as the Urbanfox Core plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Urbanfox Core 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/urbanfox-core\n"
+"POT-Creation-Date: 2026-12-22T10:26:44+00:00\n"
+"PO-Revision-Date: 2026-12-22T10:20:47+00:00\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: urbanfox-core\n"
+"X-Generator: WP-CLI 3.0.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: urbanfox-core.php:3
+msgid "Urbanfox Core"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: urbanfox-core.php:4
+msgid "https://example.com"
+msgstr ""
+
+#. Description of the plugin
+#: urbanfox-core.php:5
+msgid "Site specific blocks and functionality."
+msgstr "Блокове и функции за този сайт."
+
+#. Author of the plugin
+#: urbanfox-core.php:7
+msgid "Petya Ferreira"
+msgstr ""
+
+#: blocks/slider/render.php:70 build/blocks/slider/render.php:70
+msgid "Slider navigation"
+msgstr "Навигация на слайдера"
+
+#: blocks/slider/render.php:80 blocks/slider/render.php:106
+#: build/blocks/slider/render.php:80 build/blocks/slider/render.php:106
+msgid "Previous slide"
+msgstr "Предишен слайд"
+
+#: blocks/slider/render.php:90 blocks/slider/render.php:118
+#: build/blocks/slider/render.php:90 build/blocks/slider/render.php:118
+msgid "Next slide"
+msgstr "Следващ слайд"
+
+#: includes/class-blocks.php:41
+msgid "Urbanfox"
+msgstr ""
+
+#: blocks/link-box/edit.js:48 build/blocks/link-box/index.js:1
+msgid "Link"
+msgstr "Връзка"
+
+#: blocks/link-box/edit.js:55 build/blocks/link-box/index.js:1
+msgid "Unlink"
+msgstr "Премахване на връзката"
+
+#: blocks/link-box/edit.js:87 build/blocks/link-box/index.js:1
+msgid "Hover text"
+msgstr "Текст при посочване"
+
+#: blocks/link-box/edit.js:97 build/blocks/link-box/index.js:1
+msgid "Hover background"
+msgstr "Фон при посочване"
+
+#: blocks/slider/edit.js:42 build/blocks/slider/index.js:1
+msgid "Slider settings"
+msgstr "Настройки на слайдера"
+
+#: blocks/slider/edit.js:46 build/blocks/slider/index.js:1
+msgid "Behavior"
+msgstr "Поведение"
+
+#: blocks/slider/edit.js:50 build/blocks/slider/index.js:1
+msgid "Normal slider"
+msgstr "Обикновен слайдер"
+
+#: blocks/slider/edit.js:54 build/blocks/slider/index.js:1
+msgid "Continuous marquee"
+msgstr "Непрекъснато движение"
+
+#: blocks/slider/edit.js:58 build/blocks/slider/index.js:1
+msgid "Vertical"
+msgstr "Вертикален"
+
+#: blocks/slider/edit.js:62 build/blocks/slider/index.js:1
+msgid "Hero with Progress Bar"
+msgstr "Голям слайдер с лента за напредъка"
+
+#: blocks/slider/edit.js:73 build/blocks/slider/index.js:1
+msgid "Progress bar color"
+msgstr "Цвят на лентата за напредъка"
+
+#: blocks/slider/edit.js:89 build/blocks/slider/index.js:1
+msgid "Spacing between slides (rem)"
+msgstr "Разстояние между слайдовете (rem)"
+
+#: blocks/slider/edit.js:99 build/blocks/slider/index.js:1
+msgid "Marquee speed"
+msgstr "Скорост на движение"
+
+#: blocks/slider/edit.js:100 build/blocks/slider/index.js:1
+msgid "Higher = slower scroll."
+msgstr "По-голямо число = по-бавно движение."
+
+#: blocks/slider/edit.js:117 build/blocks/slider/index.js:1
+msgid "Slides per view (Desktop)"
+msgstr "Видими слайдове (компютър)"
+
+#: blocks/slider/edit.js:127 build/blocks/slider/index.js:1
+msgid "Slides per view (Mobile)"
+msgstr "Видими слайдове (телефон)"
+
+#: blocks/link-box/block.json build/blocks/link-box/block.json
+msgctxt "block title"
+msgid "Link Box"
+msgstr "Кутия с връзка"
+
+#: blocks/link-box/block.json build/blocks/link-box/block.json
+msgctxt "block description"
+msgid "A container that turns all of its content into a single link. Don't place other links or buttons inside it."
+msgstr "Контейнер, който превръща цялото си съдържание в една връзка. Не слагайте в него други връзки или бутони."
+
+#: blocks/slider-slide/block.json build/blocks/slider-slide/block.json
+msgctxt "block title"
+msgid "Slider Slide"
+msgstr "Слайд"
+
+#: blocks/slider-slide/block.json build/blocks/slider-slide/block.json
+msgctxt "block description"
+msgid "A single slide within slider slides block."
+msgstr "Един слайд в слайдера."
+
+#: blocks/slider/block.json build/blocks/slider/block.json
+msgctxt "block title"
+msgid "Slider"
+msgstr "Слайдер"
+
+#: blocks/slider/block.json build/blocks/slider/block.json
+msgctxt "block description"
+msgid "Slider block for displaying content in a sliding format."
+msgstr "Блок, който показва съдържание като слайдове."

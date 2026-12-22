@@ -82,3 +82,8 @@ function urbanfox_maybe_flush_rewrite_rules() {
 	}
 }
 add_action( 'init', 'urbanfox_maybe_flush_rewrite_rules', 99 );
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once URBANFOX_CORE_DIR . 'includes/class-language-command.php';
+	WP_CLI::add_command( 'urbanfox setup-languages', 'Urbanfox_Language_Command' );
+}
