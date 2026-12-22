@@ -17,6 +17,7 @@ Add a page here when the project gets a topic of its own (a data model, user rol
 |---|---|
 | [contributing/](contributing/index.md) | How we work: PRs, code standards, local dev |
 | [principles/](principles/index.md) | Rules for how we build, each with an example from this repo |
+| [design/](design/index.md) | The design system: colours, fonts, buttons, logo |
 | [decisions/](decisions/index.md) | Decisions already taken, with the reason. Check before proposing a big change |
 
 Create these only when there is something to put in them, each with an `index.md`:
@@ -24,7 +25,6 @@ Create these only when there is something to put in them, each with an `index.md
 | Folder | What goes in it |
 |---|---|
 | `plans/` | Plans for features that need several PRs, while they are being built |
-| `design/` | Current design references |
 | `business/` | Not about code: GDPR, naming, pricing |
 | `history/` | Frozen: finished plans and old specs. Never a description of the code now |
 
@@ -39,7 +39,7 @@ wp-content/plugins/urbanfox-core/
 └── blocks/                   ← slider, slider-slide, link-box → build/blocks
 
 wp-content/themes/urbanfox-theme/
-├── theme.json                ← design tokens. Replace on a new project
+├── theme.json                ← design tokens (docs/design/design-system.md)
 ├── functions.php             ← assets, editor styles, pattern category, urbanfox_inline_svg()
 ├── templates/, parts/        ← FSE page templates, header + footer
 ├── patterns/                 ← block patterns, incl. the site brand in header and footer

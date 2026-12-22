@@ -31,8 +31,8 @@ Blocks are registered from `build/blocks`, not `blocks/`: nothing appears in the
 
 ```scss
 :root {
-  --slider-accent-color: var(--wp--preset--color--fjord);
-  --slider-progress-color: var(--wp--preset--color--meadow);
+  --slider-accent-color: var(--wp--preset--color--primary-text);
+  --slider-progress-color: var(--wp--preset--color--primary);
 }
 ```
 
@@ -61,18 +61,11 @@ JSON partials in `wp-content/themes/urbanfox-theme/styles/blocks/`.
 
 ## Design tokens
 
-Colours, type and spacing live in `theme.json`. The palette in the template is a starting point, not a design: a new project replaces it before building pages.
-
-A removed colour slug fails silently. After changing the palette, search for the old slugs and repoint the two slider variables above:
-
-```bash
-grep -rnE 'forest|fern|meadow|amber|golden|bark|cream|pebble|charcoal|fjord' \
-  wp-content/themes/urbanfox-theme/{parts,patterns,resources}
-```
+Colours, type and spacing live in `theme.json`; which one to use where is in [design/design-system.md](design/design-system.md). Slugs name a job (`primary`, `surface`), so a colour can change without touching a pattern. A removed or renamed slug fails silently, so never rename one.
 
 ## Fonts
 
-Self-hosted woff2 files, declared in `theme.json`. How to replace them, and why not the Google CDN: the theme's [assets/fonts/README.md](../wp-content/themes/urbanfox-theme/assets/fonts/README.md).
+Sofia Sans, self-hosted woff2 files with Latin and Cyrillic, declared in `theme.json`. How to replace them, and why not the Google CDN: the theme's [assets/fonts/README.md](../wp-content/themes/urbanfox-theme/assets/fonts/README.md).
 
 ## Logo
 

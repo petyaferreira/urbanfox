@@ -96,17 +96,10 @@ This repo was created from a template and has been renamed to Urbanfox. **Do not
 rename it again once the site has content**
 ([why](docs/principles/two-way-doors.md)). The remaining setup steps, in order:
 
-1. **Replace `theme.json`.** It ships with the template's own palette,
-   typography and spacing. It is a working starting point, not this project's
-   design. Do this before building any pages. Colour slugs such as `forest`
-   and `fjord` are referenced by name elsewhere, and a removed slug fails
-   silently, so afterwards search `parts/`, `patterns/` and `resources/scss/`
-   for the old names. The slider in the core plugin takes its colours from
-   `--slider-accent-color` and `--slider-progress-color` at the top of
-   `screen.scss`; point those at the new palette too.
-2. **Check the fonts.** Inter and Newsreader are included. If the design uses
-   others, replace the woff2 files and `fontFamilies` in `theme.json`, see the
-   theme's `assets/fonts/README.md`.
+1. **Replace `theme.json`.** Done: Urbanfox's design system is in
+   `theme.json`, described in [docs/design/](docs/design/index.md).
+2. **Check the fonts.** Done: Sofia Sans, with Cyrillic, see the theme's
+   `assets/fonts/README.md`.
 3. **Fill in the deploy values in `.env`.** They come from your host's control
    panel. `DEPLOY_DEST_PATH` is the absolute path to `wp-content` on the
    server. On Nordicway these are under the webhotel's SSH section.

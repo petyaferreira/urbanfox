@@ -56,12 +56,12 @@ body {
 // It reads these two variables and falls back to the text colour if unset.
 // A slider's own "progress bar colour" setting still overrides the second one.
 :root {
-  --slider-accent-color: var(--wp--preset--color--fjord);
-  --slider-progress-color: var(--wp--preset--color--meadow);
+  --slider-accent-color: var(--wp--preset--color--primary-text);
+  --slider-progress-color: var(--wp--preset--color--primary);
 }
 
 // On dark/coloured backgrounds that explicitly set white text, links should
-// inherit white rather than the global fjord link colour.
+// inherit white rather than the global link colour.
 .has-white-color.has-text-color a,
 .has-white-color.has-text-color a:hover,
 .has-white-color.has-text-color a:active,
@@ -147,6 +147,8 @@ body {
 // link to the homepage rather than two adjacent ones.
 .site-brand__name {
   font-size: var(--wp--preset--font-size--extra-large);
+  font-weight: 800;
+  letter-spacing: -0.01em;
   line-height: 1.2;
 }
 

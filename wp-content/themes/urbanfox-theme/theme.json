@@ -8,44 +8,14 @@
             "defaultGradients": false,
             "palette": [
                 {
-                    "slug": "forest",
-                    "color": "#2D5F3F",
-                    "name": "Forest"
+                    "slug": "ink",
+                    "color": "#111111",
+                    "name": "Ink"
                 },
                 {
-                    "slug": "fern",
-                    "color": "#527A50",
-                    "name": "Fern"
-                },
-                {
-                    "slug": "meadow",
-                    "color": "#C2D9B0",
-                    "name": "Meadow"
-                },
-                {
-                    "slug": "amber",
-                    "color": "#D97535",
-                    "name": "Amber"
-                },
-                {
-                    "slug": "golden",
-                    "color": "#E8B040",
-                    "name": "Golden"
-                },
-                {
-                    "slug": "bark",
-                    "color": "#7A5230",
-                    "name": "Bark"
-                },
-                {
-                    "slug": "cream",
-                    "color": "#FAF5EC",
-                    "name": "Cream"
-                },
-                {
-                    "slug": "pebble",
-                    "color": "#7A7268",
-                    "name": "Pebble"
+                    "slug": "paper",
+                    "color": "#FAF7F2",
+                    "name": "Paper"
                 },
                 {
                     "slug": "white",
@@ -53,19 +23,59 @@
                     "name": "White"
                 },
                 {
-                    "slug": "charcoal",
-                    "color": "#1D1A14",
-                    "name": "Charcoal"
+                    "slug": "surface",
+                    "color": "#EFE9E0",
+                    "name": "Sand"
                 },
                 {
-                    "slug": "fjord",
-                    "color": "#1E6FA5",
-                    "name": "Fjord"
+                    "slug": "line",
+                    "color": "#D1D1D1",
+                    "name": "Line grey"
                 },
                 {
-                    "slug": "fjord-deep",
-                    "color": "#154F78",
-                    "name": "Fjord Deep"
+                    "slug": "muted",
+                    "color": "#5F5F5F",
+                    "name": "Muted grey"
+                },
+                {
+                    "slug": "primary",
+                    "color": "#D87C34",
+                    "name": "Orange"
+                },
+                {
+                    "slug": "primary-text",
+                    "color": "#9C4C17",
+                    "name": "Orange for text"
+                },
+                {
+                    "slug": "primary-soft",
+                    "color": "#F8E9DC",
+                    "name": "Orange light"
+                },
+                {
+                    "slug": "secondary",
+                    "color": "#733983",
+                    "name": "Purple"
+                },
+                {
+                    "slug": "secondary-soft",
+                    "color": "#F1EAF4",
+                    "name": "Purple light"
+                },
+                {
+                    "slug": "tertiary",
+                    "color": "#54ACB7",
+                    "name": "Teal"
+                },
+                {
+                    "slug": "tertiary-text",
+                    "color": "#1F6F79",
+                    "name": "Teal for text"
+                },
+                {
+                    "slug": "tertiary-soft",
+                    "color": "#E3F0F1",
+                    "name": "Teal light"
                 }
             ],
             "link": true
@@ -122,58 +132,41 @@
             "fontWeight": false,
             "fontFamilies": [
                 {
-                    "fontFamily": "Newsreader, Georgia, serif",
-                    "name": "Newsreader",
-                    "slug": "newsreader",
+                    "fontFamily": "\"Sofia Sans\", system-ui, sans-serif",
+                    "name": "Sofia Sans",
+                    "slug": "sofia-sans",
                     "fontFace": [
                         {
-                            "fontFamily": "Newsreader",
-                            "fontWeight": "300",
+                            "fontFamily": "Sofia Sans",
+                            "fontWeight": "1 1000",
                             "fontStyle": "normal",
                             "fontDisplay": "swap",
-                            "src": ["file:./assets/fonts/Newsreader-Light.woff2"]
+                            "src": ["file:./assets/fonts/SofiaSans-cyrillic.woff2"],
+                            "unicodeRange": "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116"
                         },
                         {
-                            "fontFamily": "Newsreader",
-                            "fontWeight": "300",
-                            "fontStyle": "italic",
-                            "fontDisplay": "swap",
-                            "src": ["file:./assets/fonts/Newsreader-LightItalic.woff2"]
-                        }
-                    ]
-                },
-                {
-                    "fontFamily": "Inter, system-ui, sans-serif",
-                    "name": "Inter",
-                    "slug": "inter",
-                    "fontFace": [
-                        {
-                            "fontFamily": "Inter",
-                            "fontWeight": "400",
+                            "fontFamily": "Sofia Sans",
+                            "fontWeight": "1 1000",
                             "fontStyle": "normal",
                             "fontDisplay": "swap",
-                            "src": ["file:./assets/fonts/Inter-Regular.woff2"]
+                            "src": ["file:./assets/fonts/SofiaSans-latin.woff2"],
+                            "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
                         },
                         {
-                            "fontFamily": "Inter",
-                            "fontWeight": "400",
+                            "fontFamily": "Sofia Sans",
+                            "fontWeight": "1 1000",
                             "fontStyle": "italic",
                             "fontDisplay": "swap",
-                            "src": ["file:./assets/fonts/Inter-Italic.woff2"]
+                            "src": ["file:./assets/fonts/SofiaSans-Italic-cyrillic.woff2"],
+                            "unicodeRange": "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116"
                         },
                         {
-                            "fontFamily": "Inter",
-                            "fontWeight": "600",
-                            "fontStyle": "normal",
-                            "fontDisplay": "swap",
-                            "src": ["file:./assets/fonts/Inter-SemiBold.woff2"]
-                        },
-                        {
-                            "fontFamily": "Inter",
-                            "fontWeight": "600",
+                            "fontFamily": "Sofia Sans",
+                            "fontWeight": "1 1000",
                             "fontStyle": "italic",
                             "fontDisplay": "swap",
-                            "src": ["file:./assets/fonts/Inter-SemiBoldItalic.woff2"]
+                            "src": ["file:./assets/fonts/SofiaSans-Italic-latin.woff2"],
+                            "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
                         }
                     ]
                 }
@@ -285,78 +278,121 @@
         },
         "css": "& { font-variant-ligatures: no-contextual; }",
         "typography": {
-            "fontFamily": "var:preset|font-family|inter",
-            "fontSize": "var:preset|font-size|regular",
+            "fontFamily": "var:preset|font-family|sofia-sans",
+            "fontSize": "var:preset|font-size|medium",
             "fontWeight": "400",
-            "lineHeight": "1.5"
+            "lineHeight": "1.55"
         },
         "color": {
-            "text": "var:preset|color|charcoal",
-            "background": "var:preset|color|white"
+            "text": "var:preset|color|ink",
+            "background": "var:preset|color|paper"
         },
         "elements": {
             "heading": {
                 "typography": {
-                    "fontFamily": "var:preset|font-family|newsreader",
-                    "fontWeight": "300"
+                    "fontFamily": "var:preset|font-family|sofia-sans",
+                    "fontWeight": "800",
+                    "letterSpacing": "-0.01em"
                 },
                 "color": {
-                    "text": "var:preset|color|charcoal"
+                    "text": "var:preset|color|ink"
                 }
             },
             "h1": {
                 "typography": {
                     "fontSize": "var:preset|font-size|5-extra-large",
-                    "lineHeight": "1.2"
+                    "lineHeight": "1.1"
                 }
             },
             "h2": {
                 "typography": {
                     "fontSize": "var:preset|font-size|4-extra-large",
-                    "lineHeight": "1.2"
+                    "lineHeight": "1.1"
                 }
             },
             "h3": {
                 "typography": {
                     "fontSize": "var:preset|font-size|3-extra-large",
-                    "lineHeight": "1.2"
+                    "lineHeight": "1.15"
                 }
             },
             "h4": {
                 "typography": {
                     "fontSize": "var:preset|font-size|2-extra-large",
-                    "lineHeight": "1.3"
+                    "lineHeight": "1.2"
                 }
             },
             "h5": {
                 "typography": {
                     "fontSize": "var:preset|font-size|extra-large",
-                    "lineHeight": "1.4"
+                    "lineHeight": "1.3"
                 }
             },
             "h6": {
                 "typography": {
                     "fontSize": "var:preset|font-size|large",
-                    "lineHeight": "1.2"
+                    "lineHeight": "1.3"
                 }
             },
             "link": {
                 "color": {
-                    "text": "var:preset|color|fjord"
+                    "text": "var:preset|color|primary-text"
+                },
+                "typography": {
+                    "textDecoration": "underline"
                 },
                 ":hover": {
                     "color": {
-                        "text": "var:preset|color|fjord-deep"
+                        "text": "var:preset|color|ink"
                     }
                 },
                 ":active": {
                     "color": {
-                        "text": "var:preset|color|fjord-deep"
+                        "text": "var:preset|color|ink"
                     }
                 },
                 ":focus": {
                     "color": {
-                        "text": "var:preset|color|fjord-deep"
+                        "text": "var:preset|color|ink"
+                    }
+                }
+            },
+            "button": {
+                "color": {
+                    "background": "var:preset|color|primary",
+                    "text": "var:preset|color|ink"
+                },
+                "typography": {
+                    "fontWeight": "700",
+                    "fontSize": "var:preset|font-size|medium"
+                },
+                "border": {
+                    "radius": "999px"
+                },
+                "spacing": {
+                    "padding": {
+                        "top": "0.75rem",
+                        "bottom": "0.75rem",
+                        "left": "1.5rem",
+                        "right": "1.5rem"
+                    }
+                },
+                ":hover": {
+                    "color": {
+                        "background": "var:preset|color|ink",
+                        "text": "var:preset|color|white"
+                    }
+                },
+                ":focus": {
+                    "color": {
+                        "background": "var:preset|color|ink",
+                        "text": "var:preset|color|white"
+                    }
+                },
+                ":active": {
+                    "color": {
+                        "background": "var:preset|color|ink",
+                        "text": "var:preset|color|white"
                     }
                 }
             }
