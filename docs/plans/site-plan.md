@@ -140,12 +140,12 @@ Content is the critical path: the build can run alongside it, but the site canno
 | Quote list | `/oferta/` | WooCommerce cart, renamed: chosen items and packages, quantities, estimated total |
 | Send request | `/zapitvane/` | WooCommerce checkout without payment: contact details, event date, wished dates, extra services, notes |
 | Request received | under `/zapitvane/` | Thank you, what happens next, a copy is in your email |
-| Общи условия / Rental terms | `/obshti-usloviya/` | Rental period, handover and return, cleaning, breakage and loss, cancellations. Polina confirms the real terms |
+| Общи условия / Rental terms | `/obshti-uslovia/` | Rental period, handover and return, cleaning, breakage and loss, cancellations. Polina confirms the real terms |
 | Поверителност / Privacy policy | `/poveritelnost/` | GDPR: what the request form stores, why, for how long. Mentions WooCommerce’s cart cookie, which is strictly necessary and needs no banner |
 
 **Addresses: Bulgarian words in Latin letters** (decided by Petya, 22 December 2026)
 
-- Every address uses the Bulgarian word written in Latin letters, following the official Bulgarian transliteration (ъ → a, щ → sht, ю → yu): `/katalog/sadove/`, `/vaprosi/`. Not Cyrillic, which turns into `%D0%BA…` when copied into Viber or an email, and not English, which reads as foreign to the main, Bulgarian audience.
+- Every address uses the Bulgarian word written in Latin letters, following the official Bulgarian transliteration (ъ → a, щ → sht, ю → yu, and ия at the end of a word → ia): `/katalog/sadove/`, `/vaprosi/`. Not Cyrillic, which turns into `%D0%BA…` when copied into Viber or an email, and not English, which reads as foreign to the main, Bulgarian audience.
 - English pages use the same address under `/en/` (`/en/katalog/sadove/`), because free TranslatePress cannot translate addresses; that needs the paid SEO Pack. The words in an address count little for Google next to the title, headings, text and language tags.
 - New items get their address automatically: a filter in `urbanfox-core` transliterates Cyrillic titles, so "Чаши за вино" becomes `chashi-za-vino` without Polina typing anything. No plugin.
 - Revisit when English visitors matter enough to pay for the SEO Pack; then old addresses get redirects.
