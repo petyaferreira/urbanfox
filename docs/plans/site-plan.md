@@ -7,7 +7,7 @@ The site goes from today’s empty theme to a live, findable site in four stages
 *Diagram: Content is the critical path: launch follows Polina sign-off (Phases · 4 stages, 4 workstreams, 2 gates)*
 
 1 Prepare · 2 Build · 3 Review · 4 Launch\
-Questions 1 to 6 answered\
+Questions 1 to 8 answered\
 Polina signs off\
 Content · Polina, Claude · Keywords, briefs, · texts and photos · Polina reviews · on staging\
 Build · Claude, Petya · Clean template, · languages · Templates, · patterns, forms · Pages entered · on staging\
@@ -78,8 +78,8 @@ Questions 1 to 8 are answered (below the table); what is left is under “Still 
 | 4 | Are prices public? (one of the posters showed prices) | Polina | A pricing page, structured data for offers |
 | 5 | Bulgarian only, or Bulgarian and English? | Polina | Language setup, double the content work if English |
 | 6 | Who writes the texts, and who provides photos? | Petya and Polina | Content timeline, the biggest risk to the launch date |
-| 7 | Which domain? Is one already registered? | Polina | Hosting, email, SEO (the domain is part of the brand) |
-| 8 | Which host? | Petya | Deploy setup, PHP version check |
+| 7 | Which domain? Answered: urbanfox.bg (see “Domain and hosting”) | Polina | Hosting, email, SEO (the domain is part of the brand) |
+| 8 | Which host? Answered: Nordicway, on Polina’s own account (decision 0020) | Petya | Deploy setup, PHP version check |
 | 9 | Is there a launch date or an event to launch for? | Polina | The schedule |
 | 10 | Which accounts exist already? (Instagram @urban\_fox\_in\_action, Facebook, Google Business Profile) | Polina | Social links, local SEO, reviews |
 
@@ -160,7 +160,7 @@ Not at launch: a blog (only once someone writes regularly) and customer accounts
 
 ## Phase 2: build
 
-The build turns the site map into templates and patterns that Polina can fill in the editor without touching layout. Each step is one GitHub issue and one small PR, built on the design system.
+The build turns the site map into templates and patterns that Polina can fill in the editor without touching layout. Each step is one GitHub issue and one small PR, built on the design system. This section says what each step holds; the order of work is the “Build order” at the top.
 
 1. **Clean out the template.** Remove or rewrite the demo patterns (Danish and English copy, “Opret en begivenhed”), and the block styles the site won’t use. The editor then offers only Urban Fox parts.
 2. **Languages.** Set Bulgarian (`bg_BG`) as the default, with no URL prefix, and English through TranslatePress (free, replacing Polylang) at `/en/`. Every theme and plugin string goes through a translation function, with a Bulgarian `.po` file.
@@ -182,19 +182,7 @@ What Polina needs on the Orders page:
 - Prices are copied into the order when it is made, so a later price change in the catalogue never changes an existing order.
 - Every saved change emails the updated order to the customer and to Polina, with a history of changes on the order. A “save without email” option for small fixes, such as a typo in the address, avoids sending the customer five emails in a row.
 
-**Decision (Petya, 22 December 2026): WooCommerce, with online payment switched off**
-
-This orders screen is the largest piece of the site; WooCommerce already has most of it. WooCommerce itself is free (GPL), like WordPress. What costs money are some of its extensions, and the launch plan uses none of them. The comparison behind the decision:
-
-|  | Our own (custom post types in `urbanfox-core`) | WooCommerce (free plugin) with payment switched off |
-| --- | --- | --- |
-| Orders admin | Built from scratch: order list, line editor, totals, history, emails | Ready: order list, add or remove items, fees, recalculate, order notes, status emails |
-| Packages | Our own package post type | Grouped products (free) or Product Bundles (paid extension) |
-| Email on every change | Built in from the start | Small custom addition: WooCommerce sends on status changes, not on every edit |
-| Quote instead of payment | Our own quote list and form | Checkout with a “pay on agreement” method, relabelled as a quote request |
-| Later: per-day prices, availability, online payment | All to build | Extensions exist (rental and booking add-ons, Bulgarian payment providers) |
-| Weight and upkeep | Small and exact, but every feature is our code to maintain | Large plugin, frequent updates, more to style; well known and documented |
-| Time to first working order | Several weeks of build | Days for the basics, then styling and the quote wording |
+**WooCommerce, with online payment switched off.** Why WooCommerce and not our own post types is recorded in [decision 0018](https://github.com/petyaferreira/urbanfox/blob/main/docs/decisions/0018-woocommerce-for-rental-orders.md).
 
 **How the catalogue maps onto WooCommerce**
 
@@ -218,7 +206,7 @@ These run alongside the build and are checked again before launch; none of them 
 
 - Privacy policy in Bulgarian: what the contact form collects, why, how long it is kept, who to contact. Polina is the data controller, so she confirms the details.
 - Cookies: the site sets none for visitors as built (self-hosted fonts, no Google services). A cookie banner is needed only if analytics or embeds that set cookies are added. Prefer cookie-free analytics, so no banner is needed.
-- Company details in the footer or on the contact page: legal name, EIK (company number), address, as Bulgarian law asks of businesses online.
+- Contact details in the footer and on the contact page: name, phone, email. Urban Fox has no company yet; if it becomes one, add the legal name, EIK (company number) and address, as Bulgarian law asks of businesses online.
 - Map embeds: a Google Maps iframe sends visitors’ data to Google. Use a static map image linked to Google Maps instead.
 
 **Accessibility (WCAG 2.2 AA)**
@@ -312,7 +300,7 @@ For a local business, most search traffic comes from people nearby searching for
 
 **Then:**
 
-- Register `urbanfox.bg` in the name of Polina’s company, not Petya’s, so the business owns its domain.
+- Register `urbanfox.bg` in Polina’s own name, not Petya’s, so the domain is hers (see “Domain and hosting”).
 - Optionally `urban-fox.bg` as well, redirected to the main one, for people who type the hyphen.
 - If Polina wants to protect the name, a Bulgarian trademark in class 43 is the step that prevents what happened with Vandrekalender. That is her decision and her cost.
 
@@ -391,7 +379,7 @@ The deploy pipeline is already built; it needs a host, a domain and its secrets.
 - [ ] “Discourage search engines” is off on production, on on staging
 - [ ] SSL works, `http` and `www` redirect to one address
 - [ ] Favicon, social preview image and page titles checked
-- [ ] Privacy policy and company details online
+- [ ] Privacy policy and contact details online
 - [ ] Core Web Vitals checked with PageSpeed Insights on the home page and one service page
 - [ ] Keyboard and screen-reader check on home, a service page and contact
 - [ ] Search Console and Bing Webmaster verified, sitemap submitted

@@ -23,6 +23,8 @@ Decisions already taken, so nobody proposes the opposite again without knowing w
 | [0017](0017-favicon-in-the-theme.md) | The favicon ships in the theme, not through the Site Icon setting | 21 Dec 2026 |
 | [0018](0018-woocommerce-for-rental-orders.md) | WooCommerce runs the rental catalogue and the quote orders, without online payment | 22 Dec 2026 |
 | [0019](0019-translatepress-for-urbanfox.md) | TranslatePress (free) replaces Polylang on Urbanfox, for Bulgarian and English | 22 Dec 2026 |
+| [0020](0020-nordicway-hosting.md) | Urban Fox is hosted on Nordicway, on Polina's own account | 22 Dec 2026 |
+| [0021](0021-latin-addresses.md) | Addresses are Bulgarian words in Latin letters, the same in both languages | 22 Dec 2026 |
 
 0001 to 0016 come from the template. Project decisions start at 0017.
 
