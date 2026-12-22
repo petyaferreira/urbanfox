@@ -25,7 +25,7 @@ The work in priority order, each line one GitHub issue (or a group of issues whe
 1. Small fixes already filed: favicon in wp-admin (#18), fallback theme (#17), logo script into the repo (#22), then the orange favicon (#21, after #22).
 2. Done (#24): TranslatePress, Bulgarian default, English at `/en/`.
 3. Clean out the template: remove or rewrite the demo patterns and unused block styles. Done separately (#28): Cyrillic titles get Latin addresses automatically (see “Addresses” under the pages).
-4. WooCommerce catalogue and quote orders (#23). Its first PR writes `docs/plans/rental-orders-plan.md` and splits it into issues, in this order: install and set up (euro, no payment, guest checkout, quote list and request pages); categories and an example catalogue; packages; checkout fields for the dates and guest count; extra services as fees with a settings page; the deposit (a fixed amount per order on the same settings page, €20 to start; shown as its own refundable line, not added to the price; Polina can change or remove it per order; a “deposit returned” tick on the order; paid in cash or by transfer at handover; no custom post type); order statuses; the email on every order change; WooCommerce blocks styled in the design system.
+4. WooCommerce catalogue and quote orders (#23), in nine steps (#48 to #56): [rental-orders-plan.md](rental-orders-plan.md).
 
 **Priority 2: the site itself, with example content**
 
@@ -130,7 +130,7 @@ Content is the critical path: the build can run alongside it, but the site canno
 | Начало / Home | `/` | What Urban Fox is in one line, the reusable-instead-of-plastic idea, the three categories, popular packages, how it works in four steps, call to action: build a quote list |
 | Каталог / Catalogue | `/katalog/` | All rental items, filterable by category, each with photo, price per event and “add to quote list” |
 | Category pages | `/katalog/sadove/`, `/katalog/masi-i-stolove/`, `/katalog/shatri/` | Tableware (cups, glasses, plates, cutlery), tables and chairs, tents. Each with a short intro text written for search |
-| Item page | one per item | Photos, description, price per event, minimum quantity, size or capacity, related items |
+| Item page | `/artikul/<item>/` | Photos, description, price per event, minimum quantity, size or capacity, related items |
 | Комплекти / Packages | `/komplekti/` | Ready packages by party size, for example 20, 50 and 100 guests, each with its contents and one price |
 | Услуги / Services | `/uslugi/` | Delivery and pickup, setup, washing: what each includes and its price; that self pickup and self wash are free |
 | Как работи / How it works | `/kak-raboti/` | Choose, send a request, Polina confirms, pick up or delivery, return. Dates, cleaning, breakage in plain words |
