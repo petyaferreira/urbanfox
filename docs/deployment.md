@@ -8,14 +8,25 @@ How CI and the deploy work. Setting them up the first time (SSH key, secrets, va
 |---|---|
 | Pull request | `ci.yml` runs `./validate.sh`, `site-test.yml` runs `./site-test.sh`. Nothing is deployed |
 | Every Monday | `site-test.yml` again, with the newest WordPress |
-| Push to `main` | `./validate.sh` again, then the staging deploy when `DEPLOY_ENABLED` is `true` |
-| Production | By hand: Actions → **Deploy to server** → Run workflow → `production` |
+| Push to `main` | `./validate.sh` again, then the staging deploy when `DEPLOY_ENABLED` is `true` (not set yet, see [Test site](#test-site)) |
+| Production | By hand: Actions → **Deploy to server** → Run workflow → `production`. Not set up yet ([#46](https://github.com/petyaferreira/urbanfox/issues/46)) |
 
 `DEPLOY_ENABLED` is a repository variable. Until it is `true` the deploy is skipped, and a green tick only means that `./validate.sh` passed ([decision 0004](decisions/0004-deploy-is-opt-in.md)).
 
 `./validate.sh` is the same script you run locally: PHPCS, Prettier, both builds and the other checks ([code-standards.md](contributing/code-standards.md)).
 
 The staging deploy waits for the Validate job (`needs: validate`), so a commit that fails it never reaches staging. `deploy.yml` then builds again itself.
+
+## Test site
+
+Until Polina's hosting is bought, the `staging` environment deploys to a temporary test site on Petya's Nordicway account: https://urbanfox.allevandreture.dk. It has a password and `noindex`. Petya has the logins. Staging and production on Polina's account, and removing the test site: [#46](https://github.com/petyaferreira/urbanfox/issues/46).
+
+A merge to `main` does not update it. Deploy by hand:
+
+1. Check that the latest **CI and CD (Staging)** run on `main` is green. A manual deploy does not run `./validate.sh`.
+2. Actions → **Deploy to server** → Run workflow, with branch `main` and environment `staging`.
+
+**Petya's live site runs on the same hosting account.** Before you change `DEPLOY_DEST_PATH` or anything on that server, check that the path is inside the test site's own folder.
 
 ## What a deploy changes on the server
 
