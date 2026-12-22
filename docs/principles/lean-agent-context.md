@@ -1,6 +1,6 @@
 # Keep agent context lean
 
-Agents load guidance on demand. Keep the entry map small, put detail one link away in focused pages, and do not repeat a rule in several files.
+Everything in `CLAUDE.md` is read on every task and costs attention every time. So it only points to pages, and the pages hold the detail.
 
 ## Rules
 

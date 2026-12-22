@@ -13,3 +13,7 @@ Short rules for how we build. Each page is one rule with a real example from thi
 | [Keep agent context lean](lean-agent-context.md) | Editing `CLAUDE.md` or an `index.md`, or deciding where a rule belongs |
 
 How we work: [../contributing/](../contributing/index.md). How the project works: [../index.md](../index.md).
+
+## Where this comes from
+
+The structure (a small map, principles, decision records, one check command) and most of these rules are inspired by [Kody](https://github.com/kody-hq/kody) by Kent C. Dodds. The text here is our own. Kody has [its own license](https://github.com/kody-hq/kody/blob/main/LICENSE) that limits commercial use, so take ideas from it, not text or code.
